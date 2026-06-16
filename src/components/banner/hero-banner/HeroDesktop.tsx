@@ -54,7 +54,7 @@ export default function HeroDesktop({
   return (
     <section className="relative" aria-label={`${contentTitle} Hero Banner`}>
       
-       <div className='relative h-[790px] xl:h-[820px]'>
+       <div className='relative h-[800px] md xl:h-[820px]'>
         <div className='flex flex-col absolute inset-0'>
           <div className='h-[106px] md:h-16 xl:h-[106px] w-full'></div>
           <div className='relative z-20 h-full'>
@@ -108,7 +108,7 @@ export default function HeroDesktop({
                     </p>
 
                     {/* Crew */}
-                    <div className="mt-4 flex-col gap-1.5 text-sm md:flex">
+                    <div className="mt-4 flex flex-col gap-1.5 gap-y-2 text-sm md:flex">
                       <p>
                         <span className="font-bold text-amber-400">Director: </span>
                         <span className="text-white/55">{contentDirector}</span>
@@ -124,7 +124,7 @@ export default function HeroDesktop({
                     </div>
 
                     {/* Buttons */}
-                    <div className="mt-7 flex flex-col gap-y-4 items-center gap-3 md:flex-row">
+                    <div className="mt-7 flex flex-col gap-y-4 items-center gap-3 sm:flex-row">
                       <button
                         type="button"
                         onClick={() => router.push(`/watch/${contentID}?type=${contentType}`)}
@@ -144,9 +144,9 @@ export default function HeroDesktop({
 
                       <button
                         type="button"
-                        className="flex h-12 w-full md:w-fit items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-7 font-semibold text-white transition hover:bg-white/10 cursor-pointer"
+                        className="flex h-12 w-full md:w-fit items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 font-semibold text-white transition hover:bg-white/10 cursor-pointer"
                       >
-                        <Plus size={18} />
+                        <Plus size={18}/>
                         Add to Watchlist
                       </button>
 

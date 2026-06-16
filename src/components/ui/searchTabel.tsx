@@ -1,28 +1,37 @@
-
-import LoaderMediaList from "../layout/loadingState/loadingMediaList"
-import formatRating from "../../utils/formatRating"
-import { usePathname } from "next/navigation"
+"use client"
 import Image from "next/image"
+import { useRouter } from 'next/navigation'
+import useSearch from "@/hooks/useSearch"
+import LoaderMediaList from "../ui/loadingMediaList"
+
+import MediaCardSearch from "../media/mediaCards/MediaCardSearch"
 interface SearchTabelProps {
-  searchQuery: string
+  searchQuery: string,
+  setTableState: ()=>void,
 }
 
-function SearchTabel({ searchQuery }: SearchTabelProps) {
-  const pathname = usePathname()
+function SearchTabel({ searchQuery, setTableState }: SearchTabelProps) {
+  const { data, isLoading, isError } = useSearch(searchQuery)
+  const router = useRouter()
 
-  const handleCardClick = (id: number, media_type: string) => {
-    pathname(`/watch/${media_type}/${id}`)
+  const filteredResults = data?.results.filter((item:any)=> item.poster_path && (item.title || item.name)&& (item.first_air_date || item.release_date) && item.genre_ids.length > 0 && item.overview &&(item.media_type === 'movie' || item.media_type === 'tv'))
+
+  const handleCardClick = (id: number) => {
+    router.push(`/watch/${id}`)
+    setTableState()
   }
+ 
+  console.log(filteredResults)
 
   return (
     <div className='z-50 flex flex-col'>
         <div className="h-[5vh]"></div>
       <div className="wrapper p-4 grow">
-        <h2 className="text-white text-lg mb-6">Search results for:  {searchQuery}</h2>
+        <h2 className="text-white text-lg mb-6">{filteredResults?.length == 0 ? `No results for ${searchQuery}`:`Search results for: ${searchQuery}`}</h2>
         
-        {errorF && <p className="text-white">Error: {errorF.message}</p>}
-        <div className="relative h-[50vh] overflow-y-scroll">
-        {loading ? <div className="absolute inset-0 flex items-center justify-center">
+        {isError && <p className="text-white">Error: {isError}</p>}
+        <div className={`relative ${filteredResults?.length == 0 ? 'h-0':'h-[50vh] overflow-y-scroll'}`}>
+        {isLoading ? <div className="absolute inset-0 flex items-center justify-center">
 
                 <div className="mb-8">
                     <LoaderMediaList/>
@@ -30,31 +39,10 @@ function SearchTabel({ searchQuery }: SearchTabelProps) {
 
             </div>: null}
             <ul className="">
-          {data?.results.map((item) => item.poster_path && (
-              <li key={item.id} onClick={() => handleCardClick(item.id, item.media_type)} className="card mb-6 rounded cursor-pointer">
-              <div className="card-wrapper">
-                <div className="flex flex-row justify-start items-start gap-4 p-">
+          {filteredResults?.map((item) => (
 
-                    <div className="w-1/4 h-full">
-                      <Image src={`https://image.tmdb.org/t/p/w200${item.poster_path}`} alt={item.title || item.name} loading="lazy" className="w-full h-full object-contain" width={300} height={450} />
-                    </div>
-
-                    <div className="w-full md:w-5/7 flex flex-col gap-1 mr-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-white text-lg">{item.title || item.name}</h3>
-                        <span className="text-sm px-2 py-0.5 rounded bg-amber-500 text-black mr-2">{item.media_type === 'tv' ? 'Series' : 'Movie'}</span>
-                      </div>
-                      <p className="text-gray-400 text-sm">{item.release_date?.slice(0, 4) || item.first_air_date?.slice(0, 4)}</p>
-                      {item.vote_average > 0 && (
-                        <p className="text-yellow-400 text-sm">★ {formatRating(item.vote_average)}</p>
-                      )}
-                      {item.overview && (
-                        <p className="text-gray-400 text-sm line-clamp-2">{item.overview}</p>
-                      )}
-                    </div>
-                </div>
-              </div>
-            </li>
+            <MediaCardSearch id={item.id} key={item.id} imagePath={item.poster_path} genres={item.genre_ids} rating={item.vote_average} mediaType={item.media_type} year={item.release_date?.slice(0,4) || item.first_air_date?.slice(0,4)} description={item.overview} title={item.title || item.name} onClickEvent={() => handleCardClick(item.id,)}/>
+             
           ))}
         </ul>
         </div>

@@ -5,7 +5,7 @@ export async function getMediaList(type: string, endParam: string, page = 1) {
     method: 'GET',
     headers: {
       accept: 'application/json',
-      Authorization: `Bearer ${process.env.TMDB_READ_TOKEN}`
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_TMDB_READ_TOKEN}`
     },
     next: { revalidate: 3600 }
   })
@@ -18,7 +18,7 @@ export async function getCards(type: string, timeWindow: 'day' | 'week', page = 
     method: 'GET',
     headers: {
       accept: 'application/json',
-      Authorization: `Bearer ${process.env.TMDB_READ_TOKEN}`
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_TMDB_READ_TOKEN}`
     },
     next: { revalidate: 3600 }
   })
@@ -31,7 +31,7 @@ export async function getUpcoming(type: string, page = 1) {
     method: 'GET',
     headers: {
       accept: 'application/json',
-      Authorization: `Bearer ${process.env.TMDB_READ_TOKEN}`
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_TMDB_READ_TOKEN}`
     },
     next: { revalidate: 3600 }
   })
@@ -44,22 +44,9 @@ export async function getMediaDetails(type: string, id: number) {
     method: 'GET',
     headers: {
       accept: 'application/json',
-      Authorization: `Bearer ${process.env.TMDB_READ_TOKEN}`
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_TMDB_READ_TOKEN}`
     },
     next: { revalidate: 86400 }
-  })
-  if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`)
-  return res.json()
-}
-
-export async function searchMedia(query: string) {
-  const res = await fetch(`${BASE_URL}/search/multi?query=${encodeURIComponent(query)}`, {
-    method: 'GET',
-    headers: {
-      accept: 'application/json',
-      Authorization: `Bearer ${process.env.TMDB_READ_TOKEN}`
-    },
-    next: { revalidate: 0 }
   })
   if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`)
   return res.json()

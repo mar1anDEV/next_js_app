@@ -10,7 +10,7 @@ import {
   faMagnifyingGlass,
   faClose,
 } from "@fortawesome/free-solid-svg-icons"
-
+import SearchModal from '../modals/searchModal';
 import { menuLinks } from "../../constants/navigationData"
 import { fetchLinks } from "../../utils/fetchLinks"
 import Hamburger from "../ui/hamburger"
@@ -25,7 +25,7 @@ function MobileNav() {
   const [getRef, setGetRef] = useState("")
   const [isOpen, setIsOpen] = useState(false)
   const [dropDownSM, setDropDownSm] = useState(false)
-  const [isSearchOpen, setSearchOpen] = useState(false)
+  const [isSearchModalOpen, setSearchModalOpen] = useState(false)
 
   const date = new Date().getFullYear()
 
@@ -35,7 +35,7 @@ function MobileNav() {
   }
 
   const toggleMenu = () => {
-    setSearchOpen(false)
+    setSearchModalOpen(false)
 
     setIsOpen((prev) => {
       if (prev) setDropDownSm(false)
@@ -45,7 +45,7 @@ function MobileNav() {
 
   const toggleSearch = () => {
     closeMenu()
-    setSearchOpen((prev) => !prev)
+    setSearchModalOpen((prev) => !prev)
   }
 
   const goTo = (path: string) => {
@@ -70,7 +70,7 @@ function MobileNav() {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeMenu()
-        setSearchOpen(false)
+        setSearchModalOpen(false)
       }
     }
 
@@ -83,59 +83,26 @@ function MobileNav() {
 
   useEffect(() => {
     closeMenu()
-    setSearchOpen(false)
+    setSearchModalOpen(false)
   }, [pathname])
 
   return (
     <div
       className={`${
-        isOpen ? "z-[99999999]" : "z-1"
+        isOpen ? "z-[99999999]" : "z-99999999"
       } navSm-content block md:hidden absolute h-screen top-0 bottom-0 left-0 right-0`}
       aria-label="mobile navigation"
       role="navigation"
     >
       <div className="flex flex-col h-full gap-0 m-0 p-0">
-        <div className="header-navSM backdrop-blur-[40px] w-full transition-all duration-300">
+        <div className="header-navSM backdrop-blur-[40px] w-full transition-all duration-300 relative">
+          {isSearchModalOpen && <SearchModal isOpen={isSearchModalOpen} onClose={() => setSearchModalOpen(false)} />}
           <div
             className={`header-wrapper-navSM bg-black/80 py-6 px-5 flex justify-between w-full m-0 relative ${
-              !isSearchOpen ? "overflow-hidden" : ""
+              !isSearchModalOpen ? "overflow-hidden" : ""
             }`}
           >
-            <section
-              className={`search-modal absolute top-full left-0 right-0 min-h-screen transition-all duration-300 ${
-                isSearchOpen
-                  ? "pointer-events-auto visible bg-black/95"
-                  : "pointer-events-none invisible"
-              }`}
-            >
-              <div className="search-container w-[85%] mx-auto py-5">
-                <div
-                  className={`wrapper-search-input relative backdrop-blur-2xl rounded-full bg-white/5 border border-white/10 transition-all duration-300 ${
-                    isSearchOpen
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 -translate-y-2"
-                  }`}
-                >
-                  <input
-                    type="text"
-                    placeholder="What are you looking for?"
-                    className="w-full p-[0.65rem] ml-4 rounded-full bg-transparent outline-0 text-white placeholder-white/80"
-                  />
-
-                  <button
-                    type="button"
-                    aria-label="Close search"
-                    onClick={() => setSearchOpen(false)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2"
-                  >
-                    <FontAwesomeIcon
-                      icon={faClose}
-                      className="text-white/40 cursor-pointer text-md"
-                    />
-                  </button>
-                </div>
-              </div>
-            </section>
+            
 
             <div className="navbar-brand w-fit">
               <Link href="/" className="cursor-pointer brand" aria-label="logo">
@@ -168,7 +135,7 @@ function MobileNav() {
           </div>
         </div>
 
-        <div className={`slide-container h-full relative ${isSearchOpen ? "-z-10" : ""}`}>
+        <div className={`slide-container h-full relative ${isSearchModalOpen ? "-z-20" : ""}`}>
           <div className="slide-animate-container absolute top-0 right-0 left-0 bottom-0">
             <div
               className={`slide-wrapper backdrop-blur-[40px] h-full w-2/3 transform transition-transform duration-300 ease-in-out ${

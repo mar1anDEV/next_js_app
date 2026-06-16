@@ -90,40 +90,7 @@ function SourceButton({ source, active }: { source: (typeof sources)[number]; ac
   );
 }
 
-function Navbar() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 md:px-8">
-        <div className="flex items-center gap-5">
-          <button className="lg:hidden">
-            <Menu size={22} />
-          </button>
-          <h1 className="text-xl font-black tracking-tight text-yellow-400">MovieApp</h1>
-        </div>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium text-white/80 lg:flex">
-          {['Home', 'Trending', 'Movies', 'Series', 'Top Rated', 'Watch Later'].map((item, i) => (
-            <a key={item} className={`transition hover:text-white ${i === 0 ? 'text-white' : ''}`}>
-              {item}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <button className="rounded-full p-2 hover:bg-white/10">
-            <Search size={20} />
-          </button>
-          <button className="hidden rounded-full p-2 hover:bg-white/10 sm:block">
-            <Bell size={20} />
-          </button>
-          <div className="grid h-9 w-9 place-items-center rounded-full border border-yellow-400/40 bg-yellow-400/10 font-bold text-yellow-300">
-            U
-          </div>
-        </div>
-      </div>
-    </header>
-  );
-}
 
 function Hero() {
   return (
@@ -362,7 +329,7 @@ function BottomNav() {
 export default function MovieWatchPageResponsive() {
   return (
     <main className="min-h-screen bg-black pb-20 text-white selection:bg-yellow-400 selection:text-black md:pb-0">
-      <Navbar />
+      
       <Hero />
 
       <section className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 px-4 py-6 md:px-8 xl:grid-cols-[minmax(0,1.65fr)_minmax(360px,.8fr)]">
@@ -373,8 +340,8 @@ export default function MovieWatchPageResponsive() {
         </div>
 
         <aside className="space-y-6">
-          <WatchOptions />
-          <MovieExtras />
+          
+          
         </aside>
       </section>
 
