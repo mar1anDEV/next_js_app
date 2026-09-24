@@ -1,4 +1,4 @@
-import { movieGenres, seriesGenres } from '../constants/navigationData'
+import { movieGenres, seriesGenres } from '@/constants/navigation'
 
 
 

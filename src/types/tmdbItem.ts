@@ -1,0 +1,114 @@
+interface KeyItem{
+    id: number,
+    name:string
+}
+
+
+interface KeyWordsParrent{
+    keywords: KeyItem[]
+}
+
+
+export interface Genre{
+    id: number,
+    name: string
+}
+interface CastMember{
+    id: number,
+    name: string,
+    known_for_department: string,
+}
+interface Crew{
+    id: number
+    name: string,
+    job: string,
+    known_for_department: string
+}
+interface Credits{
+    cast: CastMember[],
+    crew: Crew[]
+}
+
+interface Director {
+    id: number,
+    name: string,
+    job: string,
+    known_for_department: string
+}
+
+interface VideoResult {
+    key: string,
+    site: string,
+    type: string
+}
+
+interface Videos {
+    results: VideoResult[]
+}
+interface EPRuntime {
+    runtime: number
+}
+
+interface ReleaseDateEntry {
+    certification: string
+}
+interface ReleaseDatesResult {
+    iso_3166_1: string,
+    release_dates: ReleaseDateEntry[]
+}
+interface ReleaseDates {
+    results: ReleaseDatesResult[]
+}
+
+interface ContentRatingsResult {
+    iso_3166_1: string,
+    rating: string
+}
+interface ContentRatings {
+    results: ContentRatingsResult[]
+}
+
+interface BackDrop{
+    file_path: string,
+    aspect_ratio: number,
+    height: number
+}
+interface PosterIMAGE{
+    file_path: string,
+    aspect_ratio : number,
+    height: number
+}
+interface BackDrops{
+    backdrops: BackDrop[],
+    posters: PosterIMAGE[]
+
+}
+export interface TMDBItemResponse {
+    id: number,
+    age_restiction?: string
+    media_type?: string,
+    title?: string,
+    original_title?: string,
+    original_name:string,
+    name?: string,
+    tagline: string,
+    overview: string,
+    poster_path: string,
+    backdrop_path: string,
+    images: BackDrops,
+    release_date?: string,
+    first_air_date?: string,
+    runtime?: number,
+    episode_run_time?: number,
+    last_episode_to_air?: EPRuntime,
+    vote_count: number,
+    vote_average: number,
+    genres: Genre[],
+    credits: Credits,
+    created_by?: Director[],
+    original_language: string,
+    videos?: Videos,
+    keywords: KeyWordsParrent,
+    release_dates?: ReleaseDates,
+    content_ratings?: ContentRatings
+}
