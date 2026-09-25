@@ -37,7 +37,7 @@ function Client({ data, type }: ClientProps) {
       </div>
       <section className="video-player bg-[#0a0a0a]">
           <div className="h-full w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto py-12">
-              <WatchPlayer release_date={dataItem.release_date ?? ""} title={dataItem.title ?? ""} runtime={dataItem.runtime} age_restrictor={dataItem.age_restrictor ?? ""} imageSrc={dataItem.bg_images.fallback_images.backdrop_path} id={dataItem.id} ></WatchPlayer>
+              <WatchPlayer release_date={dataItem.release_date ?? ""} title={dataItem.title ?? ""} runtime={dataItem.runtime} age_restrictor={dataItem.age_restrictor ?? ""} imageSrc={dataItem.bg_images.fallback_images.backdrop_path} tt_id={dataItem.tt_id} id={dataItem.id} ></WatchPlayer>
           </div>
       </section>
       <section className="details h-screen bg-[#0a0a0a]">

@@ -12,6 +12,7 @@ export default function MediaData(_object:TMDBItemResponse,media_type:string){
     
 
     const rawData = {'id': _object.id,
+                    "tt_id": _object.imdb_id,
                     'media_type' : media_type,
                     'bg_images': {
                     'fallback_images': {
