@@ -38,8 +38,6 @@ export default function MediaData(_object:TMDBItemResponse,media_type:string){
                     'votes_count' : _object.vote_count,
                     'keywords': _object.keywords.keywords.filter((k)=> k.name).reverse().slice(0,2)
                 }
-    //console.log(rawData)
-    console.log(_object)
     return rawData
 }
 
