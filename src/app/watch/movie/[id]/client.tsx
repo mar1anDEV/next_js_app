@@ -4,6 +4,7 @@ import Panel from "@/components/layout/DetailsPanel"
 import MediaData from "@/utils/extractMediaData"
 import ImageHolder from "@/components/layout/ImageHolder"
 import WatchPlayer from "@/components/video/VideoWatch"
+import PlayerSection from "@/components/layout/PlayerSection"
 interface ClientProps {
   data: any
   type: 'movie' | 'tv'
@@ -35,14 +36,7 @@ function Client({ data, type }: ClientProps) {
           </div>
         </div>
       </div>
-      <section className="video-player bg-[#0a0a0a]">
-          <div className="h-full w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto py-12">
-              <WatchPlayer release_date={dataItem.release_date ?? ""} title={dataItem.title ?? ""} runtime={dataItem.runtime} age_restrictor={dataItem.age_restrictor ?? ""} imageSrc={dataItem.bg_images.fallback_images.backdrop_path} tt_id={dataItem.tt_id} id={dataItem.id} ></WatchPlayer>
-          </div>
-      </section>
-      <section className="details h-screen bg-[#0a0a0a]">
-          <Panel/>
-      </section>
+      <PlayerSection dataItem={dataItem}/>
     </div>
   )
 }

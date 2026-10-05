@@ -1,0 +1,66 @@
+import { Play, Plus, Star,Film,Share2 } from "lucide-react";
+import Pill from "@/components/ui/Pill";
+import WatchPlayer from "../video/VideoWatch";
+interface PlayerSectionProps {
+  dataItem: {
+    title: string
+    release_date?: string
+    runtime?: string | number
+    age_restrictor?: string
+    id:number
+  }
+}
+
+export default function PlayerSection({ dataItem }: PlayerSectionProps) {
+  console.log(dataItem.id)
+  return (
+    <div className="flex bg-[#0a0a0a]">
+      <div className="flex-3 --bg-blue-500">
+        <div className="p-4 w-full h-full">
+          <div className="w-full h-full --bg-black p-2">
+            <div className="h-[60vh] w-full rounded-xl relative">
+              <WatchPlayer id_tmdb ={dataItem.id}></WatchPlayer>
+            </div>
+            <div className="flex flex-col mt-4">
+              <div className="flex flex-row justify-between items-center">
+                <div className="flex flex-col gap-y-2 mt-2">
+                <h1 className="text-white text-2xl font-bold">{dataItem.title}</h1>
+                <div className="flex items-center gap-1 text-white/55">
+                  <span>{dataItem.release_date}</span>
+                  <span className="h-1 w-1 rounded-full bg-white/55"></span>
+                  <span>{dataItem.runtime}</span>
+                  <span className="h-1 w-1 rounded-full bg-white/55"></span>
+                  <span>{dataItem.age_restrictor}</span>
+                </div>
+              </div>
+                <div className="flex flex-nowrap gap-2 w-fit">
+                    <button className="text-nowrap text-sm rounded-md flex items-center justify-center p-2 px-4 bg-white/5 font-bold text-white border border-white/20 transition hover:bg-white/15 cursor-pointer">
+                      <Plus size={16} className="mr-2"/>
+                      Watch later
+                    </button>
+                    <button className="text-nowrap text-sm rounded-md w-fit flex flex-nowrap items-center justify-center p-2 bg-white/5 font-bold text-white border border-white/20 transition hover:bg-white/15 cursor-pointer">
+                      <Share2 size={18} className="mr-2"/>
+                      Share
+                    </button>
+                </div>
+              </div>
+              <div className="border-t border-t-white/10 w-full mt-4">
+                  <div className="flex mt-4 gap-2">
+                    <Pill active>Source 1 · 1080p</Pill>
+                    <Pill>Source 2 · 720p</Pill>
+                    <Pill>Audio: English</Pill>
+                    <Pill>Subtitles: Off</Pill>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="flex-1 --bg-red-600 rounded-2xl">
+        <div className="p-4 w-full h-full rounded-2xl">
+          <div className="w-full h-full bg-white/5 rounded-2xl"></div>
+        </div>
+      </div>
+    </div>
+  )
+}

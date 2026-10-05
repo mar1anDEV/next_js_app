@@ -37,8 +37,9 @@ export default function MediaData(_object:TMDBItemResponse,media_type:string){
                     'tagline' : _object.tagline,
                     'data_provider': 'TMDB',
                     'votes_count' : _object.vote_count,
-                    'keywords': _object.keywords.keywords.filter((k)=> k.name).reverse().slice(0,2)
+                    'keywords': media_type === 'movie' ? _object.keywords?.keywords.map((k)=> ({id: k.id, name: k.name})).slice(0,3) : _object.keywords?.results.map((k)=> ({id: k.id, name: k.name})).slice(0,3)
                 }
+                console.log(rawData)
     return rawData
 }
 

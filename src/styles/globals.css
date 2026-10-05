@@ -7,6 +7,14 @@
 
 :root {
     --nav-h: 60px;
+    --pad: clamp(20px, 6vw, 120px);
+}
+
+.wrap {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
 }
 
 @media (min-width: 1280px) {
