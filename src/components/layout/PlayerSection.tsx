@@ -14,16 +14,17 @@ interface PlayerSectionProps {
 export default function PlayerSection({ dataItem }: PlayerSectionProps) {
   console.log(dataItem.id)
   return (
-    <div className="flex bg-[#0a0a0a]">
-      <div className="flex-3 --bg-blue-500">
-        <div className="p-4 w-full h-full">
+    <div className="bg-[#0a0a0a]">
+    <div className="flex w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto mt-4">
+      <div className="flex-2 --bg-blue-500">
+        <div className="w-full h-full">
           <div className="w-full h-full --bg-black p-2">
-            <div className="h-[60vh] w-full rounded-xl relative">
-              <WatchPlayer id_tmdb ={dataItem.id}></WatchPlayer>
+            <div className="h-[60vh] w-full bg-amber-500 rounded-xl relative">
+              
             </div>
             <div className="flex flex-col mt-4">
               <div className="flex flex-row justify-between items-center">
-                <div className="flex flex-col gap-y-2 mt-2">
+                <div className="flex flex-col gap-y-2">
                 <h1 className="text-white text-2xl font-bold">{dataItem.title}</h1>
                 <div className="flex items-center gap-1 text-white/55">
                   <span>{dataItem.release_date}</span>
@@ -55,12 +56,28 @@ export default function PlayerSection({ dataItem }: PlayerSectionProps) {
             </div>
           </div>
         </div>
-      </div>
-      <div className="flex-1 --bg-red-600 rounded-2xl">
-        <div className="p-4 w-full h-full rounded-2xl">
-          <div className="w-full h-full bg-white/5 rounded-2xl"></div>
+      </div>  
+      <div className="flex-1 --bg-red-600 rounded-2xl p-2 border-white/10">
+        <div className="w-full h-full rounded-2xl ">
+          <div className="w-full h-full bg-white/5 --bg-red-400 p-2 rounded-2xl ">
+            <div className="recommand-list px-4 h-full">
+              <div className="flex flex-col h-full w-full">
+                <div className="flex flex-nowrap w-full justify-between items-center">
+                <h1 className="text-white text-[18px] font-bold">
+                  Videos
+                </h1>
+              </div>
+              <div className="relative h-full w-full --bg-red-400">
+                <div className="absolute inset-0 overflow-y-auto">
+                    
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
     </div>
   )
 }

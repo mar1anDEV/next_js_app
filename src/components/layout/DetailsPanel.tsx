@@ -1,20 +1,21 @@
 "use client"
 import { useState } from "react"
+import Pill from "../ui/Pill"
 
 const localPanelBtn = [
     {showDisplay: 'Overview',trigger: 'overview'},
-    {showDisplay: 'Trailers',trigger:'trailer'},
     {showDisplay: 'Cast',trigger:'cast'},
+    {showDisplay: 'Reviews',trigger:'reviews'},
     {showDisplay: 'More like this',trigger: 'collection'},
 ]
 
-export default function Panel({description,genre}:{description:string,genre:object}){
+export default function Panel({description,genre,runtime,budget,revenue}:{description:string,genre:string[],runtime:string,budget:string,revenue:string}){
 
     const [activeTab,setActiveTab] = useState("overview")
 
     return(
-        <div className="h-full w-full flex flex-col">
-            <div className="row btns flex flex-row gap-4 w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto">
+        <div className="h-full w-full flex flex-col bg-[#0a0a0a]">
+            <div className="row btns w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto flex flex-row gap-4 mt-6">
                 {
                     localPanelBtn.map((each_btn)=> (
                         <button onClick={()=>setActiveTab(each_btn.trigger)} key={each_btn.trigger}
@@ -26,24 +27,42 @@ export default function Panel({description,genre}:{description:string,genre:obje
                     ))
                 }
             </div>
-            <div className="panel h-screen border-t border-t-white/10">
-                <div className="w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto h-full mt-16">
+            <div className="panel border-t border-t-white/10">
+                <div className="w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto h-full mt-6">
                     {activeTab === 'overview' && 
                     <div className="h-full">
                         <div className="flex md:flex-row h-full">
                             <div className="flex-2">
-                                <div className="column flex flex-col">
-                                    <h1 className="text-white text-3xl font-bold">Storyline</h1>
-                                    <p className="text-white/55 text-xl">
+                                <div className="column flex flex-col gap-2">
+                                    <h1 className="text-white text-2xl font-bold">Storyline</h1>
+                                    <p className="text-white/55 text-[16px] mt-2">
                                         {description}
                                     </p>
-                                    <div className="pills flex">
-                                        
+                                    <div className="pills flex gap-2 mt-2">
+                                        {
+                                            genre.map((g)=> (
+                                                <Pill key={g.name}>{g.name}</Pill>
+                                            ))
+                                        }
+                                    </div>
+                                    <div className="big-pills flex items-center justify-between gap-2 mt-4 w-full">
+                                        <div className="border border-white/10 p-4 bg-white/5 rounded-xl flex flex-col flex-1">
+                                            <span className="text-white/55 text-sm mt-2">Runtime</span>
+                                            <span className="text-white font-bold text-2xl">{runtime}</span>
+                                        </div>
+                                        <div className="border border-white/10 p-4 bg-white/5 rounded-xl flex flex-col flex-1">
+                                            <span className="text-white/55 text-sm mt-2">Budget</span>
+                                            <span className="text-white font-bold text-2xl">{budget}</span>
+                                        </div>
+                                        <div className="border border-white/10 p-4 bg-white/5 rounded-xl flex flex-col flex-1">
+                                            <span className="text-white/55 text-sm mt-2">Box office</span>
+                                            <span className="text-green-400 font-bold text-2xl">{revenue}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div className="flex-1">
-                                
+                            <div className="flex-1  p-4">
+                                <div className="h-full w-full rounded-2xl bg-white/5 border border-white/10"></div>
                             </div>    
                         </div>    
                     </div>}

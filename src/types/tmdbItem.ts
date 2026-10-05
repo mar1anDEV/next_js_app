@@ -86,6 +86,8 @@ interface BackDrops{
 export interface TMDBItemResponse {
     imdb_id: string,
     id: number,
+    budget:number,
+    revenue: number,
     age_restiction?: string
     media_type?: string,
     title?: string,
