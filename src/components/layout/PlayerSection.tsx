@@ -12,7 +12,6 @@ interface PlayerSectionProps {
 }
 
 export default function PlayerSection({ dataItem }: PlayerSectionProps) {
-  console.log(dataItem.id)
   return (
     <div className="bg-[#0a0a0a]">
     <div className="flex w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto mt-4">
