@@ -34,7 +34,7 @@ export default function Hero({
   return (
     <div className="hero-reusable h-full w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto"> 
         <div className="flex flex-col h-full banner-wrapper pt-8 justify-center">
-            <div className="eyebrow text-amber-400 tracking-[2.5px] uppercase text-sm font-bold flex flex-row items-center">
+            <div className="eyebrow hidden text-amber-400 tracking-[2.5px] uppercase text-sm font-bold md:flex flex-row items-center">
               <span className="mr-1">{media_type}</span>
                 {
                   keywords?.map((k)=>(

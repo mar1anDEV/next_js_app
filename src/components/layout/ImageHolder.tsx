@@ -34,8 +34,9 @@ export default function ImageHolder({bgImages,postersImages,fallBackImages}: {bg
 
             <div className="absolute inset-0 z-10">
                 
-                <div className="absolute inset-0 lg:hidden bg-linear-to-t from-black via-black/60 to-transparent" />
-                
+                <div className="absolute inset-0 lg:hidden bg-linear-to-b  from-black via-black/70 to-transparent bg-black/70"/>
+                <div className="absolute inset-0 lg:hidden bg-linear-to-t  from-black via-black/20 to-transparent"/>
+                <div className="absolute inset-0 lg:hidden bg-linear-to-r  from-black via-black/20 to-transparent"/>
                 <div className="absolute inset-0 hidden lg:block bg-linear-to-r from-black from-40% to-transparent to-80%" />
             </div>
         </div>

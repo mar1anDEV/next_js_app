@@ -36,9 +36,9 @@ function Client({ data, type }: ClientProps) {
           </div>
         </div>
       </div>
-      <PlayerSection dataItem={dataItem}/>
+      {/* <PlayerSection dataItem={dataItem}/> */}
 
-      <Panel revenue={dataItem.revenue} budget={dataItem.budget} runtime={dataItem.runtime} description={dataItem.description} genre={dataItem.genres.filter((g)=> g)}/>
+      {/* <Panel profit={dataItem.finance.overall_profit.net_profit} revenue={dataItem.finance.revenue} budget={dataItem.finance.budget} runtime={dataItem.runtime} description={dataItem.description} genre={dataItem.genres.filter((g)=> g)}/> */}
 
 
     </div>

@@ -3,10 +3,12 @@ export function filter_items(array:any[]){
     item.poster_path &&
     (item.title || item.name) &&
     (item.first_air_date || item.release_date) &&
-    item.vote_average > 1 &&
+    item.vote_average > 3 && item.budget !== 0 &&
     item.genres.length > 0 &&
     item.overview &&
-    (item.media_type === 'movie' || item.media_type === 'tv')
+    (item.media_type === 'movie'
+        //|| item.media_type === 'tv'
+    )
   )
 
   const hasCollection = array.filter((item:any) => item && item.belongs_to_collection)

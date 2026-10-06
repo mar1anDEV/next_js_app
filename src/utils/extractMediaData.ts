@@ -1,7 +1,7 @@
 import { TMDBItemResponse } from "@/types/tmdbItem";
 import { formaTime } from "./formaTime";
 import { getCertification } from "./getCertification";
-import { formatFinancialValue,getNetMargin,getNetProfit } from "./formatFinancialValue";
+import { formatMoney,getNetMargin,getNetProfit } from "./formatFinancialValue";
 
 
 
@@ -15,11 +15,11 @@ export default function MediaData(_object:TMDBItemResponse,media_type:string){
     const rawData = {'id': _object.id,
                     "tt_id": _object.imdb_id,
                     "finance": {
-                        "budget": `$${formatFinancialValue(_object.budget)}Mil`,
-                        "revenue": `$${formatFinancialValue(_object.revenue).toFixed(0)}Mil`,
+                        "budget": `${formatMoney(_object.budget)}`,
+                        "revenue": `${formatMoney(_object.revenue)}`,
                         "overall_profit":{
-                            'net_profit': `${Math.round(formatFinancialValue(_object.revenue - _object.budget))}Mil`,
-                            'net_margin': `%`,
+                            'net_profit': ``,
+                            'net_margin': ``,
                             'status' : "",
                         }
                     },
@@ -49,7 +49,8 @@ export default function MediaData(_object:TMDBItemResponse,media_type:string){
                     'votes_count' : _object.vote_count,
                     'keywords': media_type === 'movie' ? _object.keywords?.keywords.map((k)=> ({id: k.id, name: k.name})).slice(0,3) : _object.keywords?.results.map((k)=> ({id: k.id, name: k.name})).slice(0,3)
                 }
-                console.log(rawData.finance)
+                console.log(_object.budget,_object.revenue)
+                
     return rawData
 }
 
