@@ -15,12 +15,12 @@ export default function MediaData(_object:TMDBItemResponse,media_type:string){
     const rawData = {'id': _object.id,
                     "tt_id": _object.imdb_id,
                     "finance": {
-                        "budget": `$${formatFinancialValue(_object.budget)}M`,
-                        "revenue": `$${formatFinancialValue(_object.revenue)}M`,
+                        "budget": `$${formatFinancialValue(_object.budget)}Mil`,
+                        "revenue": `$${formatFinancialValue(_object.revenue).toFixed(0)}Mil`,
                         "overall_profit":{
-                            'net_profit': formatFinancialValue(_object.revenue) - (formatFinancialValue(_object.budget) * 2.5),
-                            'net_margin': ((formatFinancialValue(_object.revenue) - (formatFinancialValue(_object.budget) * 2.5)) / formatFinancialValue(_object.budget)) * 100,
-                            'status' : Math.sign(Math.floor(getNetProfit(_object.revenue) / formatFinancialValue(_object.budget)) * 100),
+                            'net_profit': `${Math.round(formatFinancialValue(_object.revenue - _object.budget))}Mil`,
+                            'net_margin': `%`,
+                            'status' : "",
                         }
                     },
                     'media_type' : media_type,
