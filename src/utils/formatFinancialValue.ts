@@ -17,12 +17,12 @@ export function formatMoney(amount:number) {
 
 
 
-// export function getNetProfit(revenue: number, budget: number): number {
-//   const net_profit = revenue - budget
-//   return net_profit;
-// }
+export function getNetProfit(revenue: number, budget: number): number {
+  const net_profit = revenue - budget
+  return net_profit;
+}
 
-// export function getNetMargin(net_profit: number, revenue: number): number {
-//   const net_margin = (net_profit / revenue) * 100
-//   return net_margin
-// }
+export function getNetMargin(net_profit: number, revenue: number): number {
+  const net_margin = (net_profit / revenue) * 100
+  return net_margin 
+}

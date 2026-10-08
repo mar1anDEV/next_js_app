@@ -1,7 +1,7 @@
 "use client"
 import { useState } from "react"
 import Pill from "../ui/Pill"
-
+import { Info } from "lucide-react"
 const localPanelBtn = [
     {showDisplay: 'Overview',trigger: 'overview'},
     {showDisplay: 'Cast',trigger:'cast'},
@@ -9,10 +9,12 @@ const localPanelBtn = [
     {showDisplay: 'More like this',trigger: 'collection'},
 ]
 
-export default function Panel({description,genre,runtime,budget,revenue,profit}:{description:string,genre:string[],runtime:string,budget:string,revenue:string,profit:string}){
+export default function Panel({description,genre,runtime,budget,revenue,profit,director,writers}:
+    
+    {description:string,genre:string[],director:any,writers:any,runtime:string,budget:string,revenue:string,profit:string}){
 
     const [activeTab,setActiveTab] = useState("overview")
-
+        
     return(
         <div className="h-full w-full flex flex-col bg-[#0a0a0a]">
             <div className="row btns w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto flex flex-row gap-4 mt-6">
@@ -56,17 +58,36 @@ export default function Panel({description,genre,runtime,budget,revenue,profit}:
                                             <span className="text-white font-bold text-2xl">{budget}</span>
                                         </div>
                                         <div className="border border-white/10 p-4 bg-white/5 rounded-xl flex flex-col flex-2 md:flex-1 gap-2">
-                                            <span className="text-white/55 text-sm mt-2">Box office</span>
+                                            <div className="flex flex-row gap-0.5 w-full">
+                                                <span className="text-white/55 text-sm mt-2">Box office</span>
+                                                <Info className="" size={14}></Info>
+                                            </div>
                                             <div className="flex items-center">
                                                 <span className="text-green-400 font-bold text-2xl">{revenue}</span>
-                                                <span className="text-white font-bold text-2xl ml-2">{profit}</span>
+                                                <span className="text-white hidden font-bold text-2xl ml-2">{profit}</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div className="flex-1">
-                                <div className="h-full w-full rounded-2xl bg-white/5 border border-white/10"></div>
+                                <div className="h-full w-full rounded-2xl bg-white/5 border border-white/10 flex flex-col p-4 gap-4 justify-center">
+                                        <div className="flex flex-col">
+                                            <h1 className="text-amber-400 font-bold text-lg">Director</h1>
+                                            {director.map((d:any)=>(
+                                                <span key={d.id} className="text-white/85 mt-2">{d.name}</span>
+                                            ))}
+                                        </div>
+                                        <div className="flex flex-col">
+                                            <h1 className="text-amber-400 font-bold text-lg">Writers</h1>
+                                            {writers.length === 0 ? director.map((d:any)=>(
+                                                <span key={d.id} className="text-white/85 mt-2">{d.name}</span>
+                                            )) : writers.map((w:any)=>(
+                                                <span key={w.id} className="text-white/85 mt-2">{w.name}</span>
+                                            ))}
+                                            
+                                        </div>
+                                </div>
                             </div>    
                         </div>    
                     </div>}

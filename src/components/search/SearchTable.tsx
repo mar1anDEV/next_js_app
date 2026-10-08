@@ -6,7 +6,7 @@ import MediaCardSearchSkeleton from "../media/MediaCardSearchSkeleton"
 import MediaCardSearch from "@/components/media/MediaCardSearch"
 import {useEffect, useRef, useState } from "react"
 import SearchFeedback from "./SearchEmpty"
-import { filter_items } from '@/utils/searchFilter/filterItem'
+import { set_integrity } from '@/utils/searchFilter/filterItem'
 
 
 interface SearchTableProps {
@@ -59,7 +59,7 @@ function SearchTable({ searchQuery, setTableState }: SearchTableProps) {
     },[isCollectionBool])
 
 
-  const filteredResults = filter_items(finalObject ?? [])
+  const filteredResults = set_integrity(finalObject ?? [])
 
     const handleCardClick = (mediaType: string,id: number) => {
     router.push(`/watch/${mediaType}/${id}`)

@@ -5,6 +5,7 @@ import MediaData from "@/utils/extractMediaData"
 import ImageHolder from "@/components/layout/ImageHolder"
 import WatchPlayer from "@/components/video/VideoWatch"
 import PlayerSection from "@/components/layout/PlayerSection"
+
 interface ClientProps {
   data: any
   type: 'movie' | 'tv'
@@ -13,6 +14,8 @@ interface ClientProps {
 function Client({ data, type }: ClientProps) {
   const dataItem = MediaData(data,'movie')
   
+  console.log(dataItem.writing)
+
 
   return (
     <div className="between-contents flex flex-col transition-all duration-200">
@@ -36,9 +39,9 @@ function Client({ data, type }: ClientProps) {
           </div>
         </div>
       </div>
-      {/* <PlayerSection dataItem={dataItem}/> */}
+      <PlayerSection dataItem={dataItem}/>
 
-      {/* <Panel profit={dataItem.finance.overall_profit.net_profit} revenue={dataItem.finance.revenue} budget={dataItem.finance.budget} runtime={dataItem.runtime} description={dataItem.description} genre={dataItem.genres.filter((g)=> g)}/> */}
+      {/* <Panel director={dataItem.directing?.filter((d)=> d)} writers={dataItem.writing?.filter((w)=> w)} profit={dataItem.finance.overall_profit.net_profit} revenue={dataItem.finance.revenue} budget={dataItem.finance.budget} runtime={dataItem.runtime} description={dataItem.description} genre={dataItem.genres.filter((g)=> g)}/> */}
 
 
     </div>

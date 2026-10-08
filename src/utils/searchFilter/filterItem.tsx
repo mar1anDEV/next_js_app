@@ -1,4 +1,4 @@
-export function filter_items(array:any[]){
+export function set_integrity(array:any[]){
     const Items = array.filter((item: any) =>
     item.poster_path &&
     (item.title || item.name) &&
