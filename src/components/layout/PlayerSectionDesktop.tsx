@@ -19,7 +19,8 @@ export default function PlayerSectionDesktop({ dataItem }: PlayerSectionProps) {
           {/* player + info */}
           
             <div className="player bg-amber-300 rounded-2xl aspect-square md:h-[70vh] md:w-full">
-              <WatchPlayer id_tmdb={dataItem.id}></WatchPlayer>
+              {/* <WatchPlayer id_tmdb={dataItem.id}></WatchPlayer> */}
+              <div className="w-full h-full flex justify-center items-center uppercase"><span className="h-2.5">video player</span></div>
             </div>
               <div className="flex flex-col py-2 --bg-white mt-4">
                 <div className="flex --bg-amber-950 h-full">
@@ -61,8 +62,62 @@ export default function PlayerSectionDesktop({ dataItem }: PlayerSectionProps) {
           
         </div>
         <div className="md:flex-1 xl:flex-1 --bg-red-600 w-full min-h-full">
-          <div className="--bg-black flex flex-col h-full">
-            <div className="wrapper bg-white/5 border border-white/10 rounded-2xl h-[20vh] md:h-full"></div>
+          <div className="--bg-black flex flex-col bg-white/5 border border-white/10 rounded-2xl h-[20vh] md:h-full p-4">
+              <h1 className="text-white text-xl">z.B Trailers</h1>
+              <div className="relative h-full bg-amber-400 mt-4">
+                <ul className="absolute inset-0 overflow-y-scroll">
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+
+                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
+                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
+                      <div className="flex-2 bg-amber-900"></div>
+                    </li>
+                    
+                </ul>
+              </div>
           </div>
         </div>
       </div>
