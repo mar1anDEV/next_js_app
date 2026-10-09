@@ -4,7 +4,12 @@ import Panel from "@/components/layout/DetailsPanel"
 import MediaData from "@/utils/extractMediaData"
 import ImageHolder from "@/components/layout/ImageHolder"
 import WatchPlayer from "@/components/video/VideoWatch"
-import PlayerSection from "@/components/layout/PlayerSection"
+import PlayerSection from "@/components/layout/PlayerSectionDesktop"
+import PlayerSectionDesktop from "@/components/layout/PlayerSectionDesktop"
+import useMobile from "@/hooks/useMobile"
+
+
+
 
 interface ClientProps {
   data: any
@@ -39,9 +44,9 @@ function Client({ data, type }: ClientProps) {
           </div>
         </div>
       </div>
-      <PlayerSection dataItem={dataItem}/>
+      <PlayerSectionDesktop dataItem={dataItem}/>
 
-      {/* <Panel director={dataItem.directing?.filter((d)=> d)} writers={dataItem.writing?.filter((w)=> w)} profit={dataItem.finance.overall_profit.net_profit} revenue={dataItem.finance.revenue} budget={dataItem.finance.budget} runtime={dataItem.runtime} description={dataItem.description} genre={dataItem.genres.filter((g)=> g)}/> */}
+      <Panel director={dataItem.directing?.filter((d)=> d)} writers={dataItem.writing?.filter((w)=> w)} profit={dataItem.finance.overall_profit.net_profit} revenue={dataItem.finance.revenue} budget={dataItem.finance.budget} runtime={dataItem.runtime} description={dataItem.description} genre={dataItem.genres.filter((g)=> g)}/>
 
 
     </div>
