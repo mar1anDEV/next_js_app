@@ -7,6 +7,7 @@ const localPanelBtn = [
     {showDisplay: 'Cast',trigger:'cast'},
     {showDisplay: 'Reviews',trigger:'reviews'},
     {showDisplay: 'More like this',trigger: 'collection'},
+    {showDisplay: 'Statistics',trigger: 'deep-stats'},
 ]
 
 export default function Panel({description,genre,runtime,budget,revenue,profit,director,writers}:
@@ -14,7 +15,7 @@ export default function Panel({description,genre,runtime,budget,revenue,profit,d
     {description:string,genre:string[],director:any,writers:any,runtime:string,budget:string,revenue:string,profit:string}){
 
     const [activeTab,setActiveTab] = useState("overview")
-        
+    const [isInfoActive,setInfoActive] = useState(false)
     return(
         <div className="h-full w-full flex flex-col bg-[#0a0a0a]">
             <div className="row btns w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto flex flex-row gap-4 mt-6">
@@ -60,7 +61,13 @@ export default function Panel({description,genre,runtime,budget,revenue,profit,d
                                         <div className="border border-white/10 p-4 bg-white/5 rounded-xl flex flex-col flex-2 md:flex-1 gap-2">
                                             <div className="flex flex-row gap-0.5 w-full">
                                                 <span className="text-white/55 text-sm mt-2">Box office</span>
-                                                <Info className="" size={14}></Info>
+                                                <div className="relative">
+                                                    <Info onMouseLeave={()=> setInfoActive(false)} onMouseEnter={()=> setInfoActive(true)} className="text-white/55 cursor-pointer relative" size={14}></Info>
+                                                    <div className={`absolute bg-[#0a0a0a] top-[calc(-100%-1rem)] z-50 min-w-fit ${isInfoActive ? "block":"hidden"}`}>
+                                                        <div className="text-nowrap text-sm bg-white/5 p-2 text-white/55 border border-amber-300">z.B Bad/Good bussines, range(1,100%)negative/positive profit</div>
+                                                    </div>
+                                                </div>
+                                                
                                             </div>
                                             <div className="flex items-center">
                                                 <span className="text-green-400 font-bold text-2xl">{revenue}</span>
@@ -91,9 +98,11 @@ export default function Panel({description,genre,runtime,budget,revenue,profit,d
                             </div>    
                         </div>    
                     </div>}
-                    {activeTab === 'trailer' && <div className="bg-amber-600 h-full"></div>}
-                    {activeTab === 'cast' && <div className="bg-blue-500 h-full"></div>}
-                    {activeTab === 'collection' && <div className="bg-red-500 h-full"></div>}
+                    {activeTab === 'trailer' && <div className="bg-amber-600 h-40"></div>}
+                    {activeTab === 'cast' && <div className="bg-blue-500 h-40"></div>}
+                    {activeTab === 'reviews' && <div className="bg-blue-500 h-40"></div>}
+                    {activeTab === 'collection' && <div className="bg-red-500 h-40"></div>}
+                    {activeTab === 'deep-stats' && <div className="bg-amber-400 h-40"></div>}
                 </div>
             </div>
         </div>
