@@ -1,5 +1,5 @@
 import Pill from "../ui/Pill"
-import { Plus, Share2 } from "lucide-react"
+import { Plus, Share2,ArrowRight } from "lucide-react"
 import WatchPlayer from "../video/VideoWatch"
 interface PlayerSectionProps {
   dataItem: {
@@ -11,6 +11,9 @@ interface PlayerSectionProps {
   }
 }
 
+
+
+
 export default function PlayerSectionDesktop({ dataItem }: PlayerSectionProps) {
   return (
     <div className="bg-[#0a0a0a]">
@@ -19,7 +22,7 @@ export default function PlayerSectionDesktop({ dataItem }: PlayerSectionProps) {
           {/* player + info */}
           
             <div className="player bg-amber-300 rounded-2xl aspect-square md:h-[70vh] md:w-full">
-              <WatchPlayer id_tmdb={dataItem.id}></WatchPlayer>
+              
             </div>
               <div className="flex flex-col py-2 --bg-white mt-4">
                 <div className="flex --bg-amber-950 h-full">
@@ -37,6 +40,18 @@ export default function PlayerSectionDesktop({ dataItem }: PlayerSectionProps) {
                   </div>
                   <div className="hidden md:block md:flex-1">
                       <div className="flex gap-2 justify-end">
+
+                        
+                          <label className="relative text-nowrap outline-0 text-sm rounded-md flex items-center justify-center p-2 md:px-4 bg-white/5 font-bold text-white border border-white/20 transition hover:bg-white/15 cursor-pointer">
+                            Select
+                            <select name="" id="" className="">
+
+                            </select>
+                          
+                          </label>
+                        
+                        
+                        
                         <button className="text-nowrap text-sm rounded-md flex items-center justify-center p-2 md:px-4 bg-white/5 font-bold text-white border border-white/20 transition hover:bg-white/15 cursor-pointer">
                           <Plus size={16} className="mr-2"/>
                           Watch later
@@ -50,10 +65,7 @@ export default function PlayerSectionDesktop({ dataItem }: PlayerSectionProps) {
                 </div>
                 <div className="border-t border-t-white/10 w-full mt-4">
                   <div className="hidden md:flex mt-4 gap-2">
-                    <Pill active>Quality:1080p</Pill>
-                    <Pill>Quality:720p</Pill>
-                    <Pill>Audio: English</Pill>
-                    <Pill>Subtitles: Off</Pill>
+                    
                   </div>
                 </div>
               </div>
@@ -62,7 +74,9 @@ export default function PlayerSectionDesktop({ dataItem }: PlayerSectionProps) {
         </div>
         <div className="md:flex-1 xl:flex-1 --bg-red-600 w-full min-h-full">
           <div className="--bg-black flex flex-col h-full">
-            <div className="wrapper bg-white/5 border border-white/10 rounded-2xl h-[20vh] md:h-full"></div>
+            <div className="wrapper bg-white/5 border border-white/10 rounded-2xl h-[20vh] md:h-full">
+
+            </div>
           </div>
         </div>
       </div>
