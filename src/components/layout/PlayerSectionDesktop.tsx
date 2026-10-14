@@ -1,148 +1,132 @@
-import Pill from "../ui/Pill"
-import { Plus, Share2,ArrowRight } from "lucide-react"
-import WatchPlayer from "../video/VideoWatch"
+
+import { Plus, Share2 } from "lucide-react";
+
 interface PlayerSectionProps {
   dataItem: {
-    title: string
-    release_date?: string
-    runtime?: string | number
-    age_restrictor?: string
-    id: number
-  }
+    title: string;
+    release_date?: string;
+    runtime?: string | number;
+    age_restrictor?: string;
+    id: number;
+  };
 }
 
-
-
-
-export default function PlayerSectionDesktop({ dataItem }: PlayerSectionProps) {
+export default function PlayerSectionDesktop({
+  dataItem,
+}: PlayerSectionProps) {
   return (
     <div className="bg-[#0a0a0a]">
-      <div className="flex flex-col gap-4 md:flex-row w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto transition-all duration-200 mt-8">
-        <div className="md:flex-1/3 xl:flex-2 --bg-blue-500">
-          {/* player + info */}
-          
-            <div className="player bg-amber-300 rounded-2xl aspect-square md:h-[70vh] md:w-full">
+      <div className="mx-auto mt-8 flex w-[calc(100%-2rem)] flex-col gap-4 transition-all duration-200 md:flex-row xl:w-[calc(100%-12rem)]">
+        {/* Player and information */}
+        <div className="min-w-0 md:flex-[2]">
+          <div className="player aspect-square rounded-2xl bg-amber-300 md:h-[70vh] md:aspect-auto">
+            {/* <WatchPlayer id_tmdb={dataItem.id} /> */}
 
-
-              {/* <WatchPlayer id_tmdb={dataItem.id}></WatchPlayer> */}
-              <div className="w-full h-full flex justify-center items-center uppercase"><span className="h-2.5">video player</span></div>
-
+            <div className="flex h-full w-full items-center justify-center uppercase">
+              <span>Video player</span>
             </div>
-              <div className="flex flex-col py-2 --bg-white mt-4">
-                <div className="flex --bg-amber-950 h-full">
-                  <div className="flex-2 --bg-red-300">
-                      <div className="flex flex-col">
-                        <h1 className="text-white text-xl md:text-2xl font-bold">{dataItem.title}</h1>
-                        <div className="flex items-center gap-1 text-white/55 text-sm mt-2">
-                          <span>{dataItem.release_date}</span>
-                          <span className="h-1 w-1 rounded-full bg-white/55"></span>
-                          <span>{dataItem.runtime}</span>
-                          <span className="h-1 w-1 rounded-full bg-white/55"></span>
-                          <span>{dataItem.age_restrictor}</span>
-                        </div>
-                      </div>
-                  </div>
-                  <div className="hidden md:block md:flex-1">
-                      <div className="flex gap-2 justify-end">
+          </div>
 
-                        
-                          <label className="relative text-nowrap outline-0 text-sm rounded-md flex items-center justify-center p-2 md:px-4 bg-white/5 font-bold text-white border border-white/20 transition hover:bg-white/15 cursor-pointer">
-                            Select
-                            <select name="" id="" className="">
+          {/* Movie details */}
+          <div className="mt-4 flex flex-col py-2">
+            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+              <div className="min-w-0">
+                <h1 className="text-xl font-bold text-white md:text-2xl">
+                  {dataItem.title}
+                </h1>
 
-                            </select>
-                          
-                          </label>
-                        
-                        
-                        
-                        <button className="text-nowrap text-sm rounded-md flex items-center justify-center p-2 md:px-4 bg-white/5 font-bold text-white border border-white/20 transition hover:bg-white/15 cursor-pointer">
-                          <Plus size={16} className="mr-2"/>
-                          Watch later
-                        </button>
-                        <button className="text-nowrap text-sm rounded-md w-fit flex flex-nowrap items-center justify-center p-2 bg-white/5 font-bold text-white border border-white/20 transition hover:bg-white/15 cursor-pointer">
-                          <Share2 size={18} className="mr-2"/>
-                          Share
-                        </button>
-                      </div>
-                  </div>
-                </div>
-                <div className="border-t border-t-white/10 w-full mt-4">
-                  <div className="hidden md:flex mt-4 gap-2">
-                    
-                  </div>
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-white/55">
+                  {dataItem.release_date && (
+                    <span>{dataItem.release_date}</span>
+                  )}
+
+                  {dataItem.runtime != null && (
+                    <>
+                      <span className="h-1 w-1 rounded-full bg-white/55" />
+                      <span>{dataItem.runtime}</span>
+                    </>
+                  )}
+
+                  {dataItem.age_restrictor && (
+                    <>
+                      <span className="h-1 w-1 rounded-full bg-white/55" />
+                      <span>{dataItem.age_restrictor}</span>
+                    </>
+                  )}
                 </div>
               </div>
-          
-          
+
+              {/* Desktop actions */}
+              <div className="hidden shrink-0 md:block">
+                <div className="flex flex-wrap justify-end gap-2">
+                  <label className="flex cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/5 p-2 text-sm font-bold text-white transition hover:bg-white/15 md:px-4">
+                    Select
+                    <select
+                      name="video"
+                      aria-label="Select video"
+                      className="ml-2 max-w-24 bg-transparent text-white outline-none"
+                    >
+                      <option value="trailer" className="bg-[#0a0a0a]">
+                        Trailer
+                      </option>
+                    </select>
+                  </label>
+
+                  <button
+                    type="button"
+                    className="flex items-center justify-center rounded-md border border-white/20 bg-white/5 p-2 text-sm font-bold text-white transition hover:bg-white/15 md:px-4"
+                  >
+                    <Plus size={16} className="mr-2" />
+                    Watch later
+                  </button>
+
+                  <button
+                    type="button"
+                    className="flex items-center justify-center whitespace-nowrap rounded-md border border-white/20 bg-white/5 p-2 text-sm font-bold text-white transition hover:bg-white/15"
+                  >
+                    <Share2 size={18} className="mr-2" />
+                    Share
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 w-full border-t border-white/10">
+              <div className="hidden gap-2 md:flex" />
+            </div>
+          </div>
         </div>
-        <div className="md:flex-1 xl:flex-1 --bg-red-600 w-full min-h-full">
-<<<<<<< HEAD
-          <div className="--bg-black flex flex-col h-full">
-            <div className="wrapper bg-white/5 border border-white/10 rounded-2xl h-[20vh] md:h-full">
 
+        {/* Trailers sidebar */}
+        <div className="min-h-0 w-full md:flex-1">
+          <div className="flex h-[35vh] flex-col rounded-2xl border border-white/10 bg-white/5 p-4 md:h-[70vh]">
+            <h2 className="shrink-0 text-xl text-white">
+              Trailers
+            </h2>
+
+            <div className="relative mt-4 min-h-0 flex-1">
+              <ul className="absolute inset-0 space-y-3 overflow-y-auto">
+                {Array.from({ length: 10 }, (_, index) => (
+                  <li
+                    key={index}
+                    className="flex h-20 w-full gap-3 rounded-lg p-1"
+                  >
+                    {/* Trailer thumbnail */}
+                    <div className="aspect-video flex-1 rounded-lg bg-blue-400" />
+
+                    {/* Trailer information */}
+                    <div className="min-w-0 flex-[2] rounded-lg bg-white/5 p-2">
+                      <p className="text-sm font-medium text-white">
+                        Trailer {index + 1}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-=======
-          <div className="--bg-black flex flex-col bg-white/5 border border-white/10 rounded-2xl h-[20vh] md:h-full p-4">
-              <h1 className="text-white text-xl">z.B Trailers</h1>
-              <div className="relative h-full bg-amber-400 mt-4">
-                <ul className="absolute inset-0 overflow-y-scroll">
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-
-                    <li className="p-1 h-20 flex flex-row gap-2 w-full bg-red-400 mt-4">
-                      <div className="flex-1 bg-blue-400 rounded-2xl"></div>
-                      <div className="flex-2 bg-amber-900"></div>
-                    </li>
-                    
-                </ul>
-              </div>
->>>>>>> 8fb57eb76344c5dd5bbb0800c59697b9669ce210
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
