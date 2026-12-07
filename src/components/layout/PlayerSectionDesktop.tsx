@@ -1,30 +1,49 @@
+"use client"
 
+import { useState } from "react";
 import { Plus, Share2 } from "lucide-react";
+import WatchPlayer from "@/components/video/VideoWatch";
+
+interface Trailer {
+  id: string;
+  key: string;
+  name: string;
+  type: string;
+}
 
 interface PlayerSectionProps {
   dataItem: {
-    title: string;
+    title?: string;
     release_date?: string;
     runtime?: string | number;
     age_restrictor?: string;
     id: number;
+    trailers?: Trailer[];
   };
 }
 
 export default function PlayerSectionDesktop({
   dataItem,
 }: PlayerSectionProps) {
+  const [activeTrailer, setActiveTrailer] = useState<Trailer | undefined>(
+    dataItem.trailers?.[0]
+  );
+
   return (
     <div className="bg-[#0a0a0a]">
       <div className="mx-auto mt-8 flex w-[calc(100%-2rem)] flex-col gap-4 transition-all duration-200 md:flex-row xl:w-[calc(100%-12rem)]">
         {/* Player and information */}
-        <div className="min-w-0 md:flex-[2]">
-          <div className="player aspect-square rounded-2xl bg-amber-300 md:h-[70vh] md:aspect-auto">
-            {/* <WatchPlayer id_tmdb={dataItem.id} /> */}
-
-            <div className="flex h-full w-full items-center justify-center uppercase">
-              <span>Video player</span>
-            </div>
+        <div className="min-w-0 md:flex-2">
+          <div className="player aspect-square overflow-hidden rounded-2xl bg-black md:h-[70vh] md:aspect-auto">
+            {activeTrailer ? (
+              <WatchPlayer
+                source={`https://www.youtube.com/embed/${activeTrailer.key}`}
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center uppercase">
+                <span>No trailer available</span>
+              </div>
+            )}
           </div>
 
           {/* Movie details */}
@@ -59,19 +78,6 @@ export default function PlayerSectionDesktop({
               {/* Desktop actions */}
               <div className="hidden shrink-0 md:block">
                 <div className="flex flex-wrap justify-end gap-2">
-                  <label className="flex cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/5 p-2 text-sm font-bold text-white transition hover:bg-white/15 md:px-4">
-                    Select
-                    <select
-                      name="video"
-                      aria-label="Select video"
-                      className="ml-2 max-w-24 bg-transparent text-white outline-none"
-                    >
-                      <option value="trailer" className="bg-[#0a0a0a]">
-                        Trailer
-                      </option>
-                    </select>
-                  </label>
-
                   <button
                     type="button"
                     className="flex items-center justify-center rounded-md border border-white/20 bg-white/5 p-2 text-sm font-bold text-white transition hover:bg-white/15 md:px-4"
@@ -105,24 +111,42 @@ export default function PlayerSectionDesktop({
             </h2>
 
             <div className="relative mt-4 min-h-0 flex-1">
-              <ul className="absolute inset-0 space-y-3 overflow-y-auto">
-                {Array.from({ length: 10 }, (_, index) => (
-                  <li
-                    key={index}
-                    className="flex h-20 w-full gap-3 rounded-lg p-1"
-                  >
-                    {/* Trailer thumbnail */}
-                    <div className="aspect-video flex-1 rounded-lg bg-blue-400" />
+              {dataItem.trailers && dataItem.trailers.length > 0 ? (
+                <ul className="absolute inset-0 space-y-3 overflow-y-auto">
+                  {dataItem.trailers.map((trailer) => (
+                    <li
+                      key={trailer.id}
+                      onClick={() => setActiveTrailer(trailer)}
+                      className={`flex h-20 w-full cursor-pointer gap-3 rounded-lg p-1 transition ${
+                        activeTrailer?.id === trailer.id
+                          ? "bg-amber-400/10 ring-1 ring-amber-400"
+                          : "hover:bg-white/5"
+                      }`}
+                    >
+                      {/* Trailer thumbnail */}
+                      <img
+                        src={`https://img.youtube.com/vi/${trailer.key}/hqdefault.jpg`}
+                        alt={trailer.name}
+                        className="aspect-video flex-1 rounded-lg bg-blue-400 object-cover"
+                      />
 
-                    {/* Trailer information */}
-                    <div className="min-w-0 flex-[2] rounded-lg bg-white/5 p-2">
-                      <p className="text-sm font-medium text-white">
-                        Trailer {index + 1}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                      {/* Trailer information */}
+                      <div className="min-w-0 flex-2 rounded-lg bg-white/5 p-2">
+                        <p className="truncate text-sm font-medium text-white">
+                          {trailer.name}
+                        </p>
+                        <p className="text-xs text-white/55">{trailer.type}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="flex h-full items-center justify-center">
+                  <span className="text-sm text-white/55">
+                    No trailers available
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </div>

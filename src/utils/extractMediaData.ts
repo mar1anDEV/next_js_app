@@ -1,9 +1,19 @@
 import { TMDBItemResponse } from "@/types/tmdbItem";
 import { formaTime } from "./formaTime";
 import { getCertification } from "./getCertification";
-import { formatMoney,getNetProfit,getNetMargin} from "./formatFinancialValue";
+import { formatMoney,getNetProfit} from "./formatFinancialValue";
 
+function pickBestTrailer(videos: TMDBItemResponse['videos']){
+    const trailers = videos?.results.filter((v)=> v.site === 'YouTube' && v.type === 'Trailer') ?? []
 
+    const best = [...trailers].sort((a,b)=>{
+        if(a.official !== b.official) return a.official ? -1 : 1
+        if(b.size !== a.size) return b.size - a.size
+        return new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
+    })[0]
+
+    return best ? [{id: best.id, key: best.key, name: best.name, type: best.type}] : []
+}
 
 export default function MediaData(_object:TMDBItemResponse,media_type:string){
 
@@ -15,10 +25,10 @@ export default function MediaData(_object:TMDBItemResponse,media_type:string){
     const rawData = {'id': _object.id,
                     "tt_id": _object.imdb_id,
                     "finance": {
-                        "budget": `$${formatMoney(_object.budget).withSuffix}`,
-                        "revenue": `$${formatMoney(_object.revenue).withSuffix}`,
+                        "budget": isMovie ? `$${formatMoney(_object.budget).withSuffix}` : 'N/A',
+                        "revenue": isMovie ? `$${formatMoney(_object.revenue).withSuffix}` : 'N/A',
                         "overall_profit":{
-                            'net_profit': `$${getNetProfit(_object.revenue,_object.budget)}`,
+                            'net_profit': isMovie ? `$${getNetProfit(_object.revenue,_object.budget)}` : 'N/A',
                             'net_margin': ``,
                             'status' : "",
                         }
@@ -34,23 +44,26 @@ export default function MediaData(_object:TMDBItemResponse,media_type:string){
                         'main_poster_image': _object.images.posters.filter((img) => img)
                     }
                     },
-                    'title': isMovie ? _object.title || _object.name : _object.original_title || _object.original_name,
+                    'title': isMovie ? _object.title || _object.name : _object.name || _object.original_name,
                     'age_restrictor': getCertification(_object, media_type),
                     'release_date': isMovie ? _object.release_date?.slice(0,4) : _object.first_air_date?.slice(0,4),
                     'rating': (Math.round(_object.vote_average)/2).toFixed(1),
                     'description':_object.overview,
-                    'runtime': isMovie ? formaTime(_object.runtime ?? 0,'movie') : formaTime(_object.episode_run_time ?? 0,'tv') || formaTime(_object.last_episode_to_air?.runtime ?? 0,'tv'),
+                    'runtime': isMovie ? formaTime(_object.runtime ?? 0,'movie') : formaTime(_object.last_episode_to_air?.runtime ?? _object.episode_run_time?.[0] ?? 0,'tv'),
                     'actors': _object.credits ? _object.credits.cast.filter((f)=> f.known_for_department === 'Acting').slice(0,7).map((a)=> ({id: a.id, name: a.name})) : null,
                     'writing' : _object.credits ? _object.credits.crew.filter((f)=> f.job === 'Screenplay' && f.known_for_department === 'Writing').slice(0,2).map((w)=>({id: w.id, name: w.name})) : null,
-                    'directing': _object.credits ? _object.credits.crew.filter((f)=>f.job === 'Director' && f.known_for_department === 'Directing').slice(0,2).map((d)=>({id: d.id,name: d.name})) : null,
+                    'directing': isMovie
+                        ? (_object.credits ? _object.credits.crew.filter((f)=>f.job === 'Director' && f.known_for_department === 'Directing').slice(0,2).map((d)=>({id: d.id,name: d.name})) : [])
+                        : (_object.created_by?.slice(0,2).map((c)=>({id: c.id, name: c.name})) ?? []),
                     'genres': _object.genres.slice(0,2),
                     'tagline' : _object.tagline,
+                    'language': _object.original_language,
+                    'trailers': pickBestTrailer(_object.videos),
                     'data_provider': 'TMDB',
                     'votes_count' : _object.vote_count,
-                    'keywords': media_type === 'movie' ? _object.keywords?.keywords.map((k)=> ({id: k.id, name: k.name})).slice(0,3) : _object.keywords?.keywords.map((k)=> ({id: k.id, name: k.name})).slice(0,3)
+                    'keywords': (isMovie ? _object.keywords?.keywords : _object.keywords?.results)?.map((k)=> ({id: k.id, name: k.name})).slice(0,3) ?? []
                 }
-                //console.log(rawData.finance.overall_profit)
-                
+
     return rawData
 }
 

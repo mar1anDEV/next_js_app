@@ -3,13 +3,7 @@ import Hero from "@/components/hero/HeroReusable"
 import Panel from "@/components/layout/DetailsPanel"
 import MediaData from "@/utils/extractMediaData"
 import ImageHolder from "@/components/layout/ImageHolder"
-import WatchPlayer from "@/components/video/VideoWatch"
-import PlayerSection from "@/components/layout/PlayerSectionDesktop"
 import PlayerSectionDesktop from "@/components/layout/PlayerSectionDesktop"
-import useMobile from "@/hooks/useMobile"
-
-
-
 
 interface ClientProps {
   data: any
@@ -18,8 +12,6 @@ interface ClientProps {
 
 function Client({ data, type }: ClientProps) {
   const dataItem = MediaData(data,'movie')
-  
-  console.log(dataItem.writing)
 
 
   return (
@@ -46,7 +38,7 @@ function Client({ data, type }: ClientProps) {
       </div>
       <PlayerSectionDesktop dataItem={dataItem}/>
 
-      <Panel director={dataItem.directing?.filter((d)=> d)} writers={dataItem.writing?.filter((w)=> w)} profit={dataItem.finance.overall_profit.net_profit} revenue={dataItem.finance.revenue} budget={dataItem.finance.budget} runtime={dataItem.runtime} description={dataItem.description} genre={dataItem.genres.filter((g)=> g)}/>
+      <Panel mediaType={type} release={dataItem.release_date} language={dataItem.language} staring={dataItem.actors?.filter((a)=>a).slice(0,4)} director={dataItem.directing?.filter((d)=> d)} writers={dataItem.writing?.filter((w)=> w)} profit={dataItem.finance.overall_profit.net_profit} revenue={dataItem.finance.revenue} budget={dataItem.finance.budget} runtime={dataItem.runtime} description={dataItem.description} genre={dataItem.genres.filter((g)=> g)}/>
 
 
     </div>

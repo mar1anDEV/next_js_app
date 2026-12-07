@@ -5,7 +5,8 @@ interface KeyItem{
 
 
 interface KeyWordsParrent{
-    keywords: KeyItem[]
+    keywords?: KeyItem[],
+    results?: KeyItem[]
 }
 
 
@@ -22,6 +23,7 @@ interface Crew{
     id: number
     name: string,
     job: string,
+    department?: string,
     known_for_department: string
 }
 interface Credits{
@@ -37,9 +39,14 @@ interface Director {
 }
 
 interface VideoResult {
+    id: string,
     key: string,
+    name: string,
     site: string,
-    type: string
+    type: string,
+    official: boolean,
+    size: number,
+    published_at: string
 }
 
 interface Videos {
@@ -102,7 +109,7 @@ export interface TMDBItemResponse {
     release_date?: string,
     first_air_date?: string,
     runtime?: number,
-    episode_run_time?: number,
+    episode_run_time?: number[],
     last_episode_to_air?: EPRuntime,
     vote_count: number,
     vote_average: number,

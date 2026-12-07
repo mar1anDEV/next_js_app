@@ -3,7 +3,7 @@ import useMobile from '@/hooks/useMobile'
 import HlsPlayer from '@/components/video/VideoPlayer'
 import VolumeButton from '@/components/ui/VolumeButton'
 import { useState } from 'react'
-import type { TMDBTypes } from '@/types/tmdb'
+import type { Genre } from '@/types/tmdbItem'
 import { useRouter } from 'next/navigation'
 import { Play, Plus, Star } from 'lucide-react'
 import Image from 'next/image'
@@ -19,7 +19,7 @@ interface HeroDesktopProps {
   contentDuration: string
   contentDescription: string
   contentStaring: string
-  contentGenre: TMDBTypes['genres']
+  contentGenre: Genre[]
   contentWriters: string
   contentDirector: string
   contentRating: number

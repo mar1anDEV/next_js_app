@@ -1,7 +1,7 @@
 
 
 const BASE_URL = 'https://api.themoviedb.org/3'
-const TOKEN = process.env.NEXT_PUBLIC_TMDB_READ_TOKEN
+const TOKEN = process.env.TMDB_READ_TOKEN
 
 
 const headers = {

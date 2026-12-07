@@ -8,7 +8,7 @@ export default function WatchPlayer({source}:{source:string }){
             width="100%" 
             height="100%" 
             frameBorder={0}
-            allowFullScreen="True"
+            allowFullScreen
             allow="encrypted-media"
             ></iframe>
     )

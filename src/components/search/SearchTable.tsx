@@ -1,6 +1,6 @@
 "use client"
 import { useRouter } from 'next/navigation'
-import useDeepSearch from '@/hooks/useDeepSearch'
+import useSearch from '@/hooks/useSearch'
 import { Check_belonging } from '@/utils/searchFilter/checkCollection'
 import MediaCardSearchSkeleton from "../media/MediaCardSearchSkeleton"
 import MediaCardSearch from "@/components/media/MediaCardSearch"
@@ -15,7 +15,7 @@ interface SearchTableProps {
 }
 
 function SearchTable({ searchQuery, setTableState }: SearchTableProps) {
-  const { data, isLoading } = useDeepSearch(searchQuery)
+  const { data, isLoading } = useSearch(searchQuery)
   
   const router = useRouter()
   
@@ -70,11 +70,6 @@ function SearchTable({ searchQuery, setTableState }: SearchTableProps) {
   const showSkeletons = isLoading && filteredResults.length === 0
   const showResults = filteredResults.length >= 1
   const showEmpty = !isLoading && filteredResults.length === 0 && searchQuery.length > 0
-
-
-  useEffect(()=>{
-    
-  })
 
   useEffect(() => {
     const el = contentRef.current

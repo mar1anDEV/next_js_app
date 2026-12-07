@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect } from 'react'
 import HeroDesktop from './HeroDesktop'
-import type { TMDBTypes } from '@/types/tmdb'
+import type { TMDBItemResponse } from '@/types/tmdbItem'
+import { getCertification } from '@/utils/getCertification'
 
 interface HeroClientProps {
-  data: TMDBTypes,
+  data: TMDBItemResponse,
   contentID: number,
   contentType: string,
   contentData: {
@@ -31,7 +31,7 @@ export default function HeroClient({ data, contentData }: HeroClientProps) {
     contentID: data.id,
     contentPosterPath: `https://image.tmdb.org/t/p/w780${data.poster_path ?? ''}`,
     contentTitle: (contentData.type === 'tv' ? data?.name : data?.title) ?? '',
-    contentAge: data?.release_dates?.results?.filter((c) => c.iso_3166_1 === 'DE')[0]?.release_dates[0]?.certification ?? '16',
+    contentAge: getCertification(data, contentData.type) ?? '16',
     contentReleaseDate: (contentData.type === 'tv' ? data?.first_air_date?.slice(0, 4) : data?.release_date?.slice(0, 4)) ?? '',
     contentDescription: data?.overview ?? '',
     contentRating: Math.round(data?.vote_average ?? 0),
@@ -50,7 +50,7 @@ export default function HeroClient({ data, contentData }: HeroClientProps) {
   }
 
   return <>
-     <HeroDesktop {...sharedProps} contentGenre={data?.genres ?? []} contentVideoSrc={contentData.videoID} contentType='tv' contentBG={`https://image.tmdb.org/t/p/original${data.backdrop_path}`} />
+     <HeroDesktop {...sharedProps} contentGenre={data?.genres ?? []} contentVideoSrc={contentData.videoID} contentType={contentData.type} contentBG={`https://image.tmdb.org/t/p/original${data.backdrop_path}`} />
   </>
     
   

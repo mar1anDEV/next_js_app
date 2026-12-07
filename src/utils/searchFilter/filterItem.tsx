@@ -7,7 +7,7 @@ export function set_integrity(array:any[]){
     item.genres.length > 0 &&
     item.overview &&
     (item.media_type === 'movie'
-        //|| item.media_type === 'tv'
+        || item.media_type === 'tv'
     )
   )
 
