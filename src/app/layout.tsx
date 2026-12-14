@@ -4,7 +4,6 @@
   import ClientLayout from "@/components/layout/ClientLayout"
   import "@/styles/globals.css"
   import "@/styles/scroll.css"
-  import "@/styles/card.css"
 
   const outfit = Outfit({
     subsets: ["latin"],

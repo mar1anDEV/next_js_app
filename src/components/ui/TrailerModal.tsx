@@ -1,6 +1,5 @@
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faXmark } from '@fortawesome/free-solid-svg-icons'
+import { X } from 'lucide-react'
 
 interface TrailerProp {
     id?: string,
@@ -21,7 +20,7 @@ function TrailerTabel({id,title,onClose}:TrailerProp) {
             
                 <div className='interaction flex justify-between py-2'>
                 <h1 className='text-white text-2xl'>{title}</h1>
-                <button onClick={onClose} className='p-2 mb-2 rounded-full bg-white cursor-pointer' type='button' aria-label="Close trailer"><FontAwesomeIcon className='text-black text-lg' icon={faXmark} aria-hidden={true}/></button>
+                <button onClick={onClose} className='p-2 mb-2 rounded-full bg-white cursor-pointer' type='button' aria-label="Close trailer"><X className='text-black' size={18} aria-hidden={true}/></button>
             </div>
            
             

@@ -3,12 +3,7 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import {
-  faCaretLeft,
-  faCaretRight,
-  faMagnifyingGlass,
-} from "@fortawesome/free-solid-svg-icons"
+import { ChevronLeft, ChevronRight, Search } from "lucide-react"
 import SearchModal from '@/components/search/SearchModal'
 import { menuLinks, appName } from "@/constants/navigation"
 import { fetchLinks } from "@/utils/fetchLinks"
@@ -109,10 +104,7 @@ function NavbarMobile() {
                 className="h-fit my-auto p-3 cursor-pointer transition-colors duration-300 rounded-full hover:bg-white/10 active:bg-white/90"
                 onClick={toggleSearch}
               >
-                <FontAwesomeIcon
-                  icon={faMagnifyingGlass}
-                  className="text-white/80 text-lg"
-                />
+                <Search className="text-white/80" size={18} />
               </button>
 
               <div className="hamburger p-2 my-auto w-fit h-fit">
@@ -167,10 +159,7 @@ function NavbarMobile() {
                           </Link>
 
                           {pathname === link.path && (
-                            <FontAwesomeIcon
-                              className="text-amber-400 text-xl"
-                              icon={faCaretRight}
-                            />
+                            <ChevronRight className="text-amber-400" size={20} />
                           )}
                         </li>
                       )
@@ -193,7 +182,7 @@ function NavbarMobile() {
                           className="w-full nav-text p-2 px-4 text-xl! flex justify-between"
                         >
                           <span>{link.name}</span>
-                          <FontAwesomeIcon className="text-xl my-auto" icon={faCaretRight} />
+                          <ChevronRight className="my-auto" size={20} />
                         </button>
                       </li>
                     )
@@ -224,10 +213,7 @@ function NavbarMobile() {
                     onClick={() => setDropDownSm(false)}
                     className="btn-back-text bg-amber-400/40! w-full p-2 text-start rounded-xl"
                   >
-                    <FontAwesomeIcon
-                      className="text-xl text-amber-400/80"
-                      icon={faCaretLeft}
-                    />
+                    <ChevronLeft className="text-amber-400/80" size={20} />
                     <span className="nav-text">Main Menu</span>
                   </button>
                 </div>
@@ -261,10 +247,7 @@ function NavbarMobile() {
                       </Link>
 
                       {pathname === subLink.path && (
-                        <FontAwesomeIcon
-                          className="text-amber-400 text-xl"
-                          icon={faCaretRight}
-                        />
+                        <ChevronRight className="text-amber-400" size={20} />
                       )}
                     </li>
                   ))}

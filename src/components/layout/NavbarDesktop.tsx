@@ -6,8 +6,7 @@ import { usePathname } from 'next/navigation';
 import '@/styles/fonts.css';
 import { menuLinks, appName } from '@/constants/navigation';
 
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Search } from 'lucide-react';
 import SearchModal from '@/components/search/SearchModal';
 
 function DesktopNavbar() {
@@ -31,7 +30,7 @@ function DesktopNavbar() {
             <div className="ul-list flex mr-0 xl:mr-6">
               <ul className="nav-links-desktop hidden md:flex items-center h-fit my-auto">
                 <li className="list-none">
-                  <button type="button" aria-label="Open search" className='h-fit m-auto p-3 cursor-pointer transition-colors duration-300 rounded-full hover:bg-white/10 active:bg-white/90' onClick={toggleSearch}> <FontAwesomeIcon icon={faMagnifyingGlass} className="text-white/80 text-xl" /> </button>
+                  <button type="button" aria-label="Open search" className='h-fit m-auto p-3 cursor-pointer transition-colors duration-300 rounded-full hover:bg-white/10 active:bg-white/90' onClick={toggleSearch}> <Search className="text-white/80" size={20} /> </button>
                 </li>
                 {menuLinks.map((link) => {
                   return (

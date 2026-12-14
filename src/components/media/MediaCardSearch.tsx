@@ -1,10 +1,8 @@
 import { formatRating } from '@/utils/formatRating'
 import Image from 'next/image'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faStar } from '@fortawesome/free-solid-svg-icons'
 import { genreMap } from "@/utils/genreMap"
 import useMobile from '@/hooks/useMobile'
-import { ThumbsUp } from 'lucide-react'
+import { ThumbsUp, Star } from 'lucide-react'
 import type { KeyboardEvent } from 'react'
 
 const TOP_RATED_THRESHOLD = 7
@@ -76,7 +74,7 @@ function MediaCardSearch({
               </div>
                 <div className='flex'>
                     {rating ? (
-                      <p className="text-yellow-400 text-sm"><FontAwesomeIcon className='text-[10px]' icon={faStar}/> {formatRating(rating)}</p>
+                      <p className="text-yellow-400 text-sm flex items-center gap-1"><Star size={10} className="fill-yellow-400" /> {formatRating(rating)}</p>
                     ) : null}
                     {year && <p className="text-gray-400 text-xs ml-2 px-2 border border-white/10 text-center h-fit">{year}</p>}
                     {isTopRated && (

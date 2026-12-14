@@ -30,19 +30,8 @@
 
 body {
     overflow-x: hidden;
-    background: linear-gradient(165deg, #0a0a0a 0%, #1a1200 100%);
+    background: #0b0b0b;
 }
-
-.menu-scroll::-webkit-scrollbar-track{
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
-}
-
-.menu-scroll::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 10px;
-}
-
 
 .brand{
     font-family: 'Oswald', sans-serif;
@@ -79,74 +68,9 @@ body {
     width: 100%;   
 }
 
-.nav-link-border{
-    color: orange;
-}
 #navSM{
     overflow-y: scroll!important;
     scrollbar-width: thin
-}
-
-.title-banner{
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 4vw, 4.5rem);
-}
-
-
-
-.info-panel {
-  zoom: 1;
-}
-
-@media (max-width: 1280px) {
-  .info-panel {
-    zoom: 0.9;
-  }
-
-}
-
-@media (max-width: 1024px) {
-  .info-panel {
-    zoom: 0.75;
-  }
-}
-
-@media (max-width: 768px) {
-  .info-panel {
-    zoom: 0.6;
-  }
-}
-.trending-row{
-  background: linear-gradient(165deg, #0a0a0a 0%, #1a1200 100%);
-}
-
-.bg-custom{
-  background: linear-gradient(165deg, #0a0a0a 0%, #1a1200 100%);
-}
-.custom-layout{
-  background: #0a0a0a ;
-}
-.tmdb-icon{
-  background-color: #a0dff0;;
-}
-
-.tab{
-  max-width: fit-content!important;
-  margin: 0;
-}
-
-.cards-template{
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
-}
-.MuiPaginationItem-text{
-  color: white !important;
-}
-
-
-.loader-container{
-  background: linear-gradient(165deg, #0a0a0a 0%, #1a1200 100%);
 }
 
 @keyframes shimmer {
@@ -169,71 +93,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .search-item-enter {
     animation: none !important;
-  }
-}
-
-
-.glass-panel {
-
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 
-    0 8px 32px 0 rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-@supports not (backdrop-filter: blur()) {
-  .glass-panel {
-    background: rgba(0, 0, 0, 0.7);
-  }
-}
-.glass-light {
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-
-
-
-/* globals.css */
-.spinner {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-}
-
-.spinner div {
-  position: absolute;
-  width: 50%;
-  height: 150%;
-  background: orange;
-  transform: rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1%));
-  animation: spinner-fzua35 1s calc(var(--delay) * 1s) infinite ease;
-}
-
-.spinner div:nth-child(1) { --delay: 0.1; --rotation: 36; --translation: 150; }
-.spinner div:nth-child(2) { --delay: 0.2; --rotation: 72; --translation: 150; }
-.spinner div:nth-child(3) { --delay: 0.3; --rotation: 108; --translation: 150; }
-.spinner div:nth-child(4) { --delay: 0.4; --rotation: 144; --translation: 150; }
-.spinner div:nth-child(5) { --delay: 0.5; --rotation: 180; --translation: 150; }
-.spinner div:nth-child(6) { --delay: 0.6; --rotation: 216; --translation: 150; }
-.spinner div:nth-child(7) { --delay: 0.7; --rotation: 252; --translation: 150; }
-.spinner div:nth-child(8) { --delay: 0.8; --rotation: 288; --translation: 150; }
-.spinner div:nth-child(9) { --delay: 0.9; --rotation: 324; --translation: 150; }
-.spinner div:nth-child(10) { --delay: 1; --rotation: 360; --translation: 150; }
-
-@keyframes spinner-fzua35 {
-  0%, 10%, 20%, 30%, 50%, 60%, 70%, 80%, 90%, 100% {
-    transform: rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1%));
-  }
-  50% {
-    transform: rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1.5%));
   }
 }
