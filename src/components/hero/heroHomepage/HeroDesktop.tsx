@@ -57,6 +57,7 @@ export default function HeroDesktop({
        <div className='relative'>
         {/* Background media: hero starts at y:0, navbar floats fixed on top of it. Height follows the content column below, so it never clips. */}
         <div className="absolute inset-0 -z-10 overflow-hidden">
+          <div className='absolute inset-0 bg-[radial-gradient(ellipse_52%_75%_at_72%_40%,#6b3a22_0%,#3b2216_32%,#160e0a_62%,transparent_88%)]'></div>
           {isMobile ? (
             <Image src={contentBG} alt="" fill priority className="object-cover object-center" />
           ) : (

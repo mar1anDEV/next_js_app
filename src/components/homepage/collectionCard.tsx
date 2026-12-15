@@ -1,7 +1,32 @@
 import Link from 'next/link'
-import React from 'react'
+import type { CSSProperties } from 'react'
+import { getCollection } from '@/lib/tmdb'
+
+interface CardTheme {
+    tint: string    // gradient start, fades to #141414 at 75%
+    back: string    // back poster
+    middle: string  // middle poster
+    between: string // extra poster for 4-card stacks (between middle and front)
+    front: string   // front poster
+}
+
+// One theme per grid position: 1st card, 2nd card, 3rd card, 4th card.
+const CARD_THEMES: CardTheme[] = [
+    { tint: '#4a3416', back: '#6a4a1e', middle: '#4c3516', between: '#3e2b12', front: '#30210e' }, // amber
+    { tint: '#24301c', back: '#3a4a2a', middle: '#2c3820', between: '#25301b', front: '#1e2816' }, // green
+    { tint: '#3a2a20', back: '#4a3628', middle: '#2e2620', between: '#28201b', front: '#221a16' }, // brown
+    { tint: '#4a2a14', back: '#6a3a18', middle: '#4a2a12', between: '#3c220f', front: '#2e1a0c' }, // rust
+]
+
+// Which theme colors to use for each stack size (back poster first).
+function posterColors(theme: CardTheme, size: number) {
+    if (size === 2) return [theme.back, theme.front]
+    if (size === 3) return [theme.back, theme.middle, theme.front]
+    return [theme.back, theme.middle, theme.between, theme.front]
+}
 
 interface CollectionCardTypes {
+    themeIndex: number,
     collectionId: number,
     collectionLength: number,
     collectionTitle: string,
@@ -11,31 +36,67 @@ interface CollectionCardTypes {
     cardDescription: string
 }
 
+// One layout per stack size (back card first, front card last).
+// Class names are written out in full so Tailwind can find them.
+// Colors come from the card's theme (inline style), not from these classes.
+const STACK_LAYOUTS: Record<number, string[]> = {
+    2: [
+        '-rotate-6 group-hover:-rotate-10 group-hover:-translate-x-2',
+        'rotate-6 group-hover:rotate-10 group-hover:translate-x-2',
+    ],
+    3: [
+        '-rotate-8 group-hover:-rotate-12 group-hover:-translate-x-2',
+        'rotate-0 group-hover:-translate-y-1.5',
+        'rotate-8 group-hover:rotate-12 group-hover:translate-x-2',
+    ],
+    4: [
+        '-rotate-12 group-hover:-rotate-16 group-hover:-translate-x-3',
+        '-rotate-4 group-hover:-rotate-6 group-hover:-translate-x-1 group-hover:-translate-y-1',
+        'rotate-4 group-hover:rotate-6 group-hover:translate-x-1 group-hover:-translate-y-1',
+        'rotate-12 group-hover:rotate-16 group-hover:translate-x-3',
+    ],
+}
+
+const MIN_STACK = 2
+const MAX_STACK = 4
 
 
+function collectionCard({themeIndex,collectionId,collectionLength,collectionTitle,collectionBgImagePath}: CollectionCardTypes) {
+    // Clamp to 2–4 cards so we always land on a layout that exists.
+    const stackSize = Math.min(Math.max(collectionLength, MIN_STACK), MAX_STACK)
+    const stack = STACK_LAYOUTS[stackSize]
 
-function collectionCard({collectionId,collectionLength,collectionTitle,fcollectionDate,lcollectionDate,collectionBgImagePath}: CollectionCardTypes) {
-  return (
-    <Link href={`/collections/${collectionId}`} className='collection-card block h-54 rounded-2xl relative overflow-hidden group border border-white/10'>
+    // % wraps around, so a 5th card would reuse the 1st theme instead of crashing.
+    const theme = CARD_THEMES[themeIndex % CARD_THEMES.length]
+    const colors = posterColors(theme, stackSize)
+
+    return (
+    <Link href={`/collections/${collectionId}`} className='collection-card block h-full rounded-2xl relative overflow-hidden group border border-white/10'>
         <div className='bg-layer absolute inset-0 bg-[#141414]'></div>
-        <div className='glow-layer absolute inset-0 bg-linear-135 from-[#4a3416] to-[#141414] to-75%'></div>
+        <div
+            className='glow-layer absolute inset-0 bg-linear-135 from-(--tint) to-[#141414] to-75%'
+            style={{ '--tint': theme.tint } as CSSProperties}
+        ></div>
         <div className='content-layer relative h-full p-4'>
             <div className='flex flex-col h-full'>
-                <div className='flex flex-row h-full'>
+                <div className='flex flex-row flex-1 min-h-0'>
                     <div className='flex-1'>
                         <h3 className='text-[11px] font-bold uppercase tracking-[2px] text-amber-400'>COLLECTION</h3>
                     </div>
-                    <div className='flex flex-2 items-start justify-center -space-x-21 pt-1'>
-                    <div className='shrink-0 w-[110px] aspect-2/3 rounded-lg border border-white/15 bg-[#6a4a1e] -rotate-8 origin-bottom transition-transform group-hover:-rotate-12' />
-                    <div className='shrink-0 w-[110px] aspect-2/3 rounded-lg border border-white/15 bg-[#3a2810] rotate-2 origin-bottom transition-transform group-hover:-rotate-5 shadow-[-6px_6px_16px_rgba(0,0,0,0.45)]' />
-                    <div className='shrink-0 w-[110px] aspect-2/3 rounded-lg border border-white/15 bg-[#3a2810] rotate-12 origin-bottom transition-transform group-hover:rotate-16 shadow-[-6px_6px_16px_rgba(0,0,0,0.45)]' />
-                    
+                    <div aria-hidden className='flex flex-2 items-start justify-center -space-x-16 pt-1'>
+                        {stack.map((layout, i) => (
+                            <div
+                                key={i}
+                                style={{ backgroundColor: colors[i] }}
+                                className={`relative shrink-0 w-20 aspect-2/3 rounded-lg border border-white/15 origin-bottom shadow-[-6px_6px_16px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out motion-reduce:transition-none ${layout}`}
+                            />
+                        ))}
                     </div>
                 </div>
-                <div className='card-footer flex flex-col'>
-                    <h3 className='text-xl font-bold text-white line-clamp-2'>{collectionTitle}</h3>
-                    <p className='flex items-center gap-2 text-sm text-white/60'>
-                        {collectionLength}films<span className='size-1 rounded-full bg-white/45'></span> {fcollectionDate}-{lcollectionDate}
+                <div className='card-footer flex flex-col shrink-0 pt-2'>
+                    <h3 title={collectionTitle} className='text-xl font-bold text-white line-clamp-1'>{collectionTitle.replace(/(\s+(Collections?|Prequels?))+$/i, '')}</h3>
+                    <p className='flex items-center gap-1 text-sm text-white/60'>
+                        {collectionLength} <span className=''>films</span> <span className='size-1 rounded-full bg-white/45'></span> {}-{}
                     </p>
                 </div>
             </div>
