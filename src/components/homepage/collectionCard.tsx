@@ -27,7 +27,7 @@ function collectionCard({collectionLength,collectionTitle,fcollectionDate,lcolle
                     <div className='flex flex-2 items-start justify-center -space-x-21 pt-1'>
                     <div className='shrink-0 w-[110px] aspect-2/3 rounded-lg border border-white/15 bg-[#6a4a1e] -rotate-8 origin-bottom transition-transform group-hover:-rotate-12' />
                     <div className='shrink-0 w-[110px] aspect-2/3 rounded-lg border border-white/15 bg-[#3a2810] rotate-2 origin-bottom transition-transform group-hover:-rotate-5 shadow-[-6px_6px_16px_rgba(0,0,0,0.45)]' />
-                    <div className='shrink-0 w-[110px] aspect-2/3 rounded-lg border border-white/15 bg-[#3a2810] rotate-12 origin-bottom transition-transform group-hover:rotate-12 shadow-[-6px_6px_16px_rgba(0,0,0,0.45)]' />
+                    <div className='shrink-0 w-[110px] aspect-2/3 rounded-lg border border-white/15 bg-[#3a2810] rotate-12 origin-bottom transition-transform group-hover:rotate-16 shadow-[-6px_6px_16px_rgba(0,0,0,0.45)]' />
                     
                     </div>
                 </div>
