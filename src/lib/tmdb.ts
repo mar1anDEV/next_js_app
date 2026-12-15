@@ -43,6 +43,10 @@ export function getUpcoming(type: string, page = 1) {
   return tmdbFetch(`/${type}/upcoming?page=${page}`, 3600)
 }
 
+export function getCollection(id: number) {
+  return tmdbFetch(`/collection/${id}`, 86400)
+}
+
 export function getMediaDetails(type: string, id: number) {
   const isMovie = type === 'movie'
 

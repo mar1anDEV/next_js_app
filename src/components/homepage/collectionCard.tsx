@@ -2,6 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 
 interface CollectionCardTypes {
+    collectionId: number,
     collectionLength: number,
     collectionTitle: string,
     fcollectionDate : number,
@@ -13,9 +14,9 @@ interface CollectionCardTypes {
 
 
 
-function collectionCard({collectionLength,collectionTitle,fcollectionDate,lcollectionDate,collectionBgImagePath}: CollectionCardTypes) {
+function collectionCard({collectionId,collectionLength,collectionTitle,fcollectionDate,lcollectionDate,collectionBgImagePath}: CollectionCardTypes) {
   return (
-    <Link href={""} className='collection-card block h-54 rounded-2xl relative overflow-hidden group border border-white/10'>
+    <Link href={`/collections/${collectionId}`} className='collection-card block h-54 rounded-2xl relative overflow-hidden group border border-white/10'>
         <div className='bg-layer absolute inset-0 bg-[#141414]'></div>
         <div className='glow-layer absolute inset-0 bg-linear-135 from-[#4a3416] to-[#141414] to-75%'></div>
         <div className='content-layer relative h-full p-4'>
