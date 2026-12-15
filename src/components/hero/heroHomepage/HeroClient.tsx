@@ -41,7 +41,15 @@ export default function HeroClient({ data, contentData }: HeroClientProps) {
     contentRating: Math.round(data?.vote_average ?? 0),
     contentDuration: contentData.type === 'tv' ? timeShortContent : formatDuration(data?.runtime ?? 0),
     contentStaring: data?.credits?.cast?.map((a) => a.name).slice(0, 3).join(', ') ?? '',
+    // TV: `credits` only covers the latest season, so use `aggregate_credits` (whole run),
+    // ranked by how many episodes each writer worked on.
     contentWriters:
+      (contentData.type === 'tv'
+        ? data?.aggregate_credits?.crew
+            ?.filter((w) => w.department === 'Writing')
+            .sort((a, b) => b.total_episode_count - a.total_episode_count)
+            .map((w) => w.name).slice(0, 2).join(', ')
+        : '') ||
       data?.credits?.crew?.filter((w) => ['Writer', 'Screenplay', 'Story'].includes(w.job)).map((w) => w.name).slice(0, 2).join(', ') ||
       data?.credits?.crew?.filter((w) => w.department === 'Writing').map((w) => w.name).slice(0, 2).join(', ') ||
       '',

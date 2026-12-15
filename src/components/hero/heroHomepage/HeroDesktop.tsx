@@ -65,12 +65,13 @@ export default function HeroDesktop({
           {isMobile ? (
             <Image src={contentBG} alt="" fill priority className="object-cover object-center" />
           ) : (
-            <HlsPlayer muted={isMuted} autoPlay loop src={contentVideoSrc} backgroundImage={contentBG} />
+            <HlsPlayer muted={isMuted} autoPlay loop startTime={15} src={contentVideoSrc} backgroundImage={contentBG} />
           )}
         </div>
 
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black md:via-black/60 to-black/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
+        {/* Bottom fades into the page background (#0b0b0b) so there's no hard edge above the next section */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-black/30" />
 
         {/* Content column: min-h sets a floor per breakpoint, but grows past it instead of clipping when wrapped text/pills push it taller */}
         <div className="relative z-20 flex items-center min-h-[560px] sm:min-h-[620px] md:min-h-[720px] xl:min-h-[820px] pt-(--nav-h)">
@@ -94,7 +95,8 @@ export default function HeroDesktop({
                     {/* Meta */}
                     <div className="mt-5 flex flex-wrap items-center gap-2">
                       <Pill>{contentReleaseDate}</Pill>
-                      <Pill>{contentAge}+</Pill>
+                      {/* Only plain ages get a "+" (16 → 16+); real ratings like TV-MA or PG-13 stay as they are */}
+                      <Pill>{/^\d+$/.test(String(contentAge)) ? `${contentAge}+` : contentAge}</Pill>
                       <Pill>{contentDuration}</Pill>
                     </div>
 
@@ -122,7 +124,7 @@ export default function HeroDesktop({
                     {/* Crew */}
                     <div className="mt-4 flex flex-col gap-1.5 gap-y-2 text-sm md:flex">
                       <p>
-                        <span className="font-bold text-amber-400">Director: </span>
+                        <span className="font-bold text-amber-400">{contentType === 'tv' ? 'Created by: ' : 'Director: '}</span>
                         <span className="text-white/55">{contentDirector}</span>
                       </p>
                       <p>

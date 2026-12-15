@@ -32,11 +32,11 @@ interface CollectionCardTypes {
     collectionId: number,
     collectionLength: number,
     collectionTitle: string,
-    fcollectionDate : number,
-    lcollectionDate : number,
+    fcollectionDate?: number,   // year of the first film
+    lcollectionDate?: number,   // year of the latest film
     collectionBgImagePath: string[],
     collectionBackdropPath?: string | null, // TEST: collection's own backdrop behind the card
-    cardDescription: string
+    cardDescription?: string
 }
 
 // One layout per stack size (back card first, front card last).
@@ -71,7 +71,7 @@ const MAX_STACK = 4
  * (pinned right) and the title + film count. Links to /collections/[id].
  * Trailing "Collection", "Prequel" and "(...)" are stripped from the displayed title.
  */
-function collectionCard({themeIndex,collectionId,collectionLength,collectionTitle,collectionBgImagePath,collectionBackdropPath}: CollectionCardTypes) {
+function collectionCard({themeIndex,collectionId,collectionLength,collectionTitle,collectionBgImagePath,collectionBackdropPath,fcollectionDate,lcollectionDate}: CollectionCardTypes) {
     // Clamp to 2–4 cards so we always land on a layout that exists.
     const stackSize = Math.min(Math.max(collectionLength, MIN_STACK), MAX_STACK)
     const stack = STACK_LAYOUTS[stackSize]
@@ -97,6 +97,8 @@ function collectionCard({themeIndex,collectionId,collectionLength,collectionTitl
                 className='object-cover opacity-25'
             />
         )}
+        {/* Frosted glass: blurs everything behind it (tint + backdrop), with a faint white wash and a top highlight */}
+        <div className='glass-layer absolute inset-0 backdrop-blur-[3px] scale-110 bg-white/2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'></div>
         <div className='content-layer relative h-full p-4'>
             <div className='flex flex-col h-full'>
                 <div className='flex flex-row flex-1 min-h-0'>
@@ -127,7 +129,14 @@ function collectionCard({themeIndex,collectionId,collectionLength,collectionTitl
                 <div className='card-footer relative z-10 flex flex-col shrink-0 pt-2 max-w-[55%]'>
                     <h3 title={collectionTitle} className='text-xl font-bold text-white line-clamp-1'>{collectionTitle.replace(/(\s+(Collections?|Prequels?|\([^)]*\)))+$/i, '')}</h3>
                     <p className='flex items-center gap-1 text-sm text-white/60'>
-                        {collectionLength} <span className=''>films</span> <span className='size-1 rounded-full bg-white/45'></span> {}-{}
+                        {collectionLength} <span className=''>films</span>
+                        {fcollectionDate && (
+                            <>
+                                <span className='size-1 rounded-full bg-white/45'></span>
+                                {/* One year if both are the same, otherwise "2021–2024" (en dash) */}
+                                {fcollectionDate === lcollectionDate ? fcollectionDate : `${fcollectionDate}–${lcollectionDate}`}
+                            </>
+                        )}
                     </p>
                 </div>
             </div>

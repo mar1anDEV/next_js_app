@@ -31,6 +31,16 @@ interface Credits{
     crew: Crew[]
 }
 
+interface AggregateCrew {
+    id: number,
+    name: string,
+    department: string,
+    total_episode_count: number
+}
+interface AggregateCredits {
+    crew: AggregateCrew[]
+}
+
 interface Director {
     id: number,
     name: string,
@@ -115,6 +125,8 @@ export interface TMDBItemResponse {
     vote_average: number,
     genres: Genre[],
     credits: Credits,
+    /** TV only: cast & crew across every season (requested via `append_to_response`). */
+    aggregate_credits?: AggregateCredits,
     created_by?: Director[],
     original_language: string,
     videos?: Videos,
