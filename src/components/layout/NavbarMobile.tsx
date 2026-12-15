@@ -10,6 +10,10 @@ import { fetchLinks } from "@/utils/fetchLinks"
 import Hamburger from "@/components/ui/Hamburger"
 import "@/styles/fonts.css"
 
+/**
+ * Mobile navbar with a hamburger menu (with genre dropdowns) and search.
+ * Locks page scroll while the menu is open, closes on Escape and on route change.
+ */
 function NavbarMobile() {
   const router = useRouter()
   const pathname = usePathname()

@@ -17,6 +17,10 @@ interface HeroProps {
   media_type?: string;
 }
 
+/**
+ * Hero block for watch pages: media type + keywords, title, tagline, year, age rating,
+ * duration, quality, rating, genres and description.
+ */
 export default function Hero({
   title,
   tagline,

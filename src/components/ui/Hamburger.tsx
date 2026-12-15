@@ -8,6 +8,9 @@ type HamburgerProps = {
 }
 
 
+/**
+ * Animated hamburger menu button (a styled checkbox).
+ */
 const Hamburger = ({isChecked,ariaExpanded,ariaControls,onClick}:HamburgerProps) => {
   return (
     <label className={styles.burger} htmlFor="burger">

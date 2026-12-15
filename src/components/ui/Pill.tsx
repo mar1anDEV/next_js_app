@@ -1,3 +1,6 @@
+/**
+ * Small rounded tag, e.g. for genres. `active` highlights it in yellow.
+ */
 export default function Pill({ children, active = false }: { children: React.ReactNode; active?: boolean }) {
   return (
     <div

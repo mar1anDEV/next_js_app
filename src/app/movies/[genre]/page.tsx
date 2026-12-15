@@ -1,6 +1,9 @@
 "use client"
 import React from 'react'
 import { usePathname } from 'next/navigation'
+/**
+ * Page: /movies/[genre]. Placeholder that shows the genre from the URL.
+ */
 function MoviesPage() {
   const pathname = usePathname().split("/")[2]
   return (

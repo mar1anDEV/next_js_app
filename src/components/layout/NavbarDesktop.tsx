@@ -9,6 +9,9 @@ import { menuLinks, appName } from '@/constants/navigation';
 import { Search } from 'lucide-react';
 import SearchModal from '@/components/search/SearchModal';
 
+/**
+ * Fixed top navbar for desktop: logo, main links (active one highlighted) and the search button.
+ */
 function DesktopNavbar() {
   const location = usePathname();
   const [isSearchModalOpen, setSearchModalOpen] = useState(false)

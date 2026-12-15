@@ -14,6 +14,11 @@ interface SearchTableProps {
   setTableState: ()=>void,
 }
 
+/**
+ * Search results list. Fetches with `useSearch`, puts films from the same collection first,
+ * cleans the list with `set_integrity`, and shows skeletons / results / an empty state.
+ * Clicking a result opens its watch page and closes the search.
+ */
 function SearchTable({ searchQuery, setTableState }: SearchTableProps) {
   const { data, isLoading } = useSearch(searchQuery)
   

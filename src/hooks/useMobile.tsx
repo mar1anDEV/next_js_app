@@ -6,6 +6,11 @@ interface breakPointProp {
   pixels: number
 }
 
+/**
+ * Tracks whether the window is narrower than `pixels`, updating on resize.
+ * Always `false` on the server and the first client render, then corrected in an effect.
+ * @param pixels Breakpoint width, e.g. `768`
+ */
 function useMobile({ pixels }: breakPointProp) {
 
 

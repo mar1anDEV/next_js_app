@@ -1,5 +1,8 @@
 
 
+/**
+ * Embeds a video player page (e.g. a YouTube embed URL) in a full-size iframe.
+ */
 export default function WatchPlayer({source}:{source:string }){
   
     return (

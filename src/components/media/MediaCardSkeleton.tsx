@@ -1,3 +1,6 @@
+/**
+ * Pulsing placeholder (with shimmer) for a poster card.
+ */
 export default function MediaCardSkeleton() {
   return (
     <div

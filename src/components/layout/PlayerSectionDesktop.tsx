@@ -22,6 +22,9 @@ interface PlayerSectionProps {
   };
 }
 
+/**
+ * Watch-page player section: plays the selected trailer and lists the title's info and actions.
+ */
 export default function PlayerSectionDesktop({
   dataItem,
 }: PlayerSectionProps) {

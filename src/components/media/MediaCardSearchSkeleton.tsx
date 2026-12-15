@@ -1,5 +1,8 @@
 import React from 'react'
 
+/**
+ * Pulsing placeholder for one search result while results load.
+ */
 function MediaCardSearchSkeleton() {
   return (
     

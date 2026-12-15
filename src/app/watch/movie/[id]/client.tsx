@@ -10,6 +10,10 @@ interface ClientProps {
   type: 'movie' | 'tv'
 }
 
+/**
+ * Movie watch page UI: backdrop slider, hero info, trailer player and the details panel
+ * (overview, cast, finances). Reshapes the raw TMDB data with `MediaData` first.
+ */
 function Client({ data, type }: ClientProps) {
   const dataItem = MediaData(data,'movie')
 

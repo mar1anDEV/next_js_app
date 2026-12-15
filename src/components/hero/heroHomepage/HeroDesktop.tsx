@@ -29,6 +29,10 @@ interface HeroDesktopProps {
   contentBG: string
 }
 
+/**
+ * Homepage hero banner: background video (or image on mobile), title, meta info, genres,
+ * description, credits and the Play / Trailer / Watchlist / mute buttons.
+ */
 export default function HeroDesktop({
   contentID,
   contentType,

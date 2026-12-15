@@ -8,6 +8,10 @@ const ReactQueryDevtools = process.env.NODE_ENV === 'development'
   ? dynamic(() => import('@tanstack/react-query-devtools').then((mod) => mod.ReactQueryDevtools))
   : () => null
 
+/**
+ * Wraps the app in React Query, with app-wide defaults (5 min stale time, 1 retry, no refetch on focus).
+ * Adds the React Query devtools in development only.
+ */
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {

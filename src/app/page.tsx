@@ -1,6 +1,9 @@
 import Hero from "@/components/hero/heroHomepage/Hero"
 import Collections from "@/components/homepage/collections"
 
+/**
+ * Page: / (homepage). Hero banner followed by the Collections row.
+ */
 export default function HomePage() {
   return (
     <div className="HOMEPAGE">

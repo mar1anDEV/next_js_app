@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { getCollection } from '@/lib/tmdb'
-
+import Image from 'next/image'
 interface CardTheme {
     tint: string    // gradient start, fades to #141414 at 75%
     back: string    // back poster
@@ -18,7 +18,9 @@ const CARD_THEMES: CardTheme[] = [
     { tint: '#4a2a14', back: '#6a3a18', middle: '#4a2a12', between: '#3c220f', front: '#2e1a0c' }, // rust
 ]
 
-// Which theme colors to use for each stack size (back poster first).
+/**
+ * Picks the theme colors for a stack of 2, 3 or 4 posters (back poster first).
+ */
 function posterColors(theme: CardTheme, size: number) {
     if (size === 2) return [theme.back, theme.front]
     if (size === 3) return [theme.back, theme.middle, theme.front]
@@ -32,7 +34,8 @@ interface CollectionCardTypes {
     collectionTitle: string,
     fcollectionDate : number,
     lcollectionDate : number,
-    collectionBgImagePath: string,
+    collectionBgImagePath: string[],
+    collectionBackdropPath?: string | null, // TEST: collection's own backdrop behind the card
     cardDescription: string
 }
 
@@ -57,11 +60,18 @@ const STACK_LAYOUTS: Record<number, string[]> = {
     ],
 }
 
+
+
 const MIN_STACK = 2
 const MAX_STACK = 4
 
 
-function collectionCard({themeIndex,collectionId,collectionLength,collectionTitle,collectionBgImagePath}: CollectionCardTypes) {
+/**
+ * One collection card: themed gradient, optional backdrop, a fanned stack of 2–4 film posters
+ * (pinned right) and the title + film count. Links to /collections/[id].
+ * Trailing "Collection", "Prequel" and "(...)" are stripped from the displayed title.
+ */
+function collectionCard({themeIndex,collectionId,collectionLength,collectionTitle,collectionBgImagePath,collectionBackdropPath}: CollectionCardTypes) {
     // Clamp to 2–4 cards so we always land on a layout that exists.
     const stackSize = Math.min(Math.max(collectionLength, MIN_STACK), MAX_STACK)
     const stack = STACK_LAYOUTS[stackSize]
@@ -69,32 +79,53 @@ function collectionCard({themeIndex,collectionId,collectionLength,collectionTitl
     // % wraps around, so a 5th card would reuse the 1st theme instead of crashing.
     const theme = CARD_THEMES[themeIndex % CARD_THEMES.length]
     const colors = posterColors(theme, stackSize)
-
+    console.log(collectionBgImagePath)
     return (
-    <Link href={`/collections/${collectionId}`} className='collection-card block h-full rounded-2xl relative overflow-hidden group border border-white/10'>
+    <Link href={`/collections/${collectionId}`} className='collection-card block h-full min-h-54 rounded-2xl relative overflow-hidden group border border-white/10'>
         <div className='bg-layer absolute inset-0 bg-[#141414]'></div>
         <div
             className='glow-layer absolute inset-0 bg-linear-135 from-(--tint) to-[#141414] to-75%'
             style={{ '--tint': theme.tint } as CSSProperties}
         ></div>
+        {/* TEST: collection backdrop, faded so the tint and text stay readable */}
+        {collectionBackdropPath && (
+            <Image
+                src={collectionBackdropPath}
+                alt=''
+                fill
+                unoptimized // TEST: Next's optimizer timed out (504) on these backdrops; load straight from TMDB
+                className='object-cover opacity-25'
+            />
+        )}
         <div className='content-layer relative h-full p-4'>
             <div className='flex flex-col h-full'>
                 <div className='flex flex-row flex-1 min-h-0'>
                     <div className='flex-1'>
                         <h3 className='text-[11px] font-bold uppercase tracking-[2px] text-amber-400'>COLLECTION</h3>
                     </div>
-                    <div aria-hidden className='flex flex-2 items-start justify-center -space-x-16 pt-1'>
+                    {/* Stack is pinned to the right edge and centered vertically, independent of the text */}
+                    <div aria-hidden className='absolute inset-y-0 right-11 flex items-center justify-end -space-x-18'>
                         {stack.map((layout, i) => (
-                            <div
-                                key={i}
+                            <div key={i}
                                 style={{ backgroundColor: colors[i] }}
-                                className={`relative shrink-0 w-20 aspect-2/3 rounded-lg border border-white/15 origin-bottom shadow-[-6px_6px_16px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out motion-reduce:transition-none ${layout}`}
-                            />
+                                className={`relative shrink-0 w-24 aspect-2/3 rounded-lg origin-bottom shadow-[-6px_6px_16px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out motion-reduce:transition-none ${layout}`}>
+                                
+                                <Image
+                                    src={collectionBgImagePath[i]}
+                                    alt={`${collectionTitle}- TMDB IMAGE`}
+                                    fill
+                                    sizes='96px'
+                                    loading='lazy'
+                                    className='object-cover rounded-lg border-0 outline-none'
+                                />
+                            
+                            </div>
                         ))}
+                        
                     </div>
                 </div>
-                <div className='card-footer flex flex-col shrink-0 pt-2'>
-                    <h3 title={collectionTitle} className='text-xl font-bold text-white line-clamp-1'>{collectionTitle.replace(/(\s+(Collections?|Prequels?))+$/i, '')}</h3>
+                <div className='card-footer relative z-10 flex flex-col shrink-0 pt-2 max-w-[55%]'>
+                    <h3 title={collectionTitle} className='text-xl font-bold text-white line-clamp-1'>{collectionTitle.replace(/(\s+(Collections?|Prequels?|\([^)]*\)))+$/i, '')}</h3>
                     <p className='flex items-center gap-1 text-sm text-white/60'>
                         {collectionLength} <span className=''>films</span> <span className='size-1 rounded-full bg-white/45'></span> {}-{}
                     </p>

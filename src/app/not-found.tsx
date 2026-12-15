@@ -1,5 +1,9 @@
 import Link from "next/link"
 
+/**
+ * Shown for unknown routes, and by `ClientLayout` when the API is marked unhealthy.
+ * Currently an empty frame; the props are not rendered yet.
+ */
 export default function NotFound({typeError,errCode,describeFailure}:{typeError:string,errCode:string,describeFailure:string}) {
   return (
     <div className="error_component h-screen relative bg-black/60">

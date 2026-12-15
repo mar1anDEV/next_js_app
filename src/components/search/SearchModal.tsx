@@ -8,6 +8,10 @@ interface SearchModalProps {
   onClose: () => void
 }
 
+/**
+ * Search overlay under the navbar: input box plus the results table.
+ * Clears the query when closed, closes on Escape, and locks page scroll while open.
+ */
 function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   const [searchQuery, setSearchQuery] = useState('')

@@ -6,6 +6,9 @@ interface BtnProps{
     onClick : ()=> void
 }
 
+/**
+ * Mute / unmute toggle with a speaker icon.
+ */
 const VolumeButton = ({ onVolumeState, onClick }: BtnProps) => {
   return (
     <div>

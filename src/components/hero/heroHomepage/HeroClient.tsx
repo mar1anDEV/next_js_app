@@ -16,6 +16,10 @@ interface HeroClientProps {
   }
 }
 
+/**
+ * Turns TMDB details into display-ready strings (title, year, age rating, duration, cast,
+ * writers, director...) and renders `HeroDesktop` with them.
+ */
 export default function HeroClient({ data, contentData }: HeroClientProps) {
 
   const timeShortContent = (contentData.episodeDuration ?? 0) + ' minutes'

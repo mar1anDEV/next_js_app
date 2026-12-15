@@ -10,6 +10,10 @@ interface CollectionPart {
   media_type?: 'movie' | 'tv'
 }
 
+/**
+ * Page: /collections/[id]
+ * Shows a collection's name, overview and a poster grid of its films, each linking to its watch page.
+ */
 export default async function CollectionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const data = await getCollection(Number(id))

@@ -18,6 +18,10 @@ interface MediaCardSearchMainProps {
   onClickEvent: () => void
 }
 
+/**
+ * One search result: poster, title, year, rating (with a "top rated" badge from 7/10), genres
+ * and description. Clickable and keyboard accessible (Enter / Space).
+ */
 function MediaCardSearch({
   id,
   title,

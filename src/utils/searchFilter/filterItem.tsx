@@ -1,3 +1,8 @@
+/**
+ * Cleans search results: keeps movies/shows that have a poster, title, date, overview, genres,
+ * a rating above 3 and a non-zero budget. Sorts by rating unless 2+ results belong to a collection
+ * (then the original order is kept so collection films stay together).
+ */
 export function set_integrity(array:any[]){
     const Items = array.filter((item: any) =>
     item.poster_path &&

@@ -5,6 +5,9 @@ interface SearchFeedbackProps {
   responseLength: number
 }
 
+/**
+ * Search status line: a "No results" message when there are none, otherwise "N results for ...".
+ */
 function SearchFeedback({ query, responseLength }: SearchFeedbackProps) {
   if (responseLength === 0) {
     return (

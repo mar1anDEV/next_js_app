@@ -5,6 +5,14 @@ interface ObjResponse{
     results: any[]
 }
 
+/**
+ * Finds collections to feature on the homepage, starting from a list of popular movies.
+ * 1. Fetches each movie's details and reads `belongs_to_collection`.
+ * 2. Removes duplicate collection ids.
+ * 3. Fetches each collection and keeps the ones with 2–4 films.
+ * Takes a TMDB list response; only its `results` array is used.
+ * @returns Full collection objects (`name`, `parts`, `poster_path`, ...)
+ */
 export default async function getCollections({results}:ObjResponse){
 
     const ids = []

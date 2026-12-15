@@ -7,6 +7,10 @@ import 'swiper/css'
 import 'swiper/css/effect-fade'
 
 
+/**
+ * Auto-playing cross-fade image slider (5 s per image). Uses `smImg` on mobile and `lgImg`
+ * on desktop, falling back to the other set if the preferred one is empty.
+ */
 export default function BackdropSlider({ smImg, lgImg }: { smImg?: string[]; lgImg?: string[]}) {
   const isMobile = useMobile({pixels: 768})
   const preferred = isMobile ? smImg : lgImg

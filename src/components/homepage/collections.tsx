@@ -4,11 +4,11 @@ import getCollections from '@/utils/getCollections'
 import CollectionCard from './collectionCard'
 import CollectionCardSkeleton from './collectionCardSkeleton'
 
-// The slow part: fetches from TMDB, then renders the real cards.
+/**
+ * The slow part: fetches popular movies, finds their collections, and renders up to 4 cards.
+ */
 async function CollectionsGrid() {
 
-  // TEMP: fake 3s delay so the loading skeleton is visible. Remove when done testing.
-  await new Promise((resolve) => setTimeout(resolve, 3000))
 
   const popularData = await getMediaList('movie','popular',1)
 
@@ -19,13 +19,15 @@ async function CollectionsGrid() {
   return (
     <div className='grid grid-cols-4 gap-3.5'>
         {collections.slice(0, 4).map((collection, index)=>(
-          <CollectionCard themeIndex={index} collectionTitle={collection.name} collectionLength={collection.parts.length} collectionId={collection.id} key={collection.id}></CollectionCard>
+          <CollectionCard themeIndex={index} collectionBackdropPath={collection.backdrop_path ? `https://image.tmdb.org/t/p/w780${collection.backdrop_path}` : null} collectionBgImagePath={collection.parts.map((eachPart:any)=>`https://image.tmdb.org/t/p/w185${eachPart.poster_path}`)} collectionTitle={collection.name} collectionLength={collection.parts.length} collectionId={collection.id} key={collection.id}></CollectionCard>
         ))}
     </div>
   )
 }
 
-// Shown instantly while CollectionsGrid is still fetching.
+/**
+ * Four pulsing placeholder cards, shown while `CollectionsGrid` is still fetching.
+ */
 function CollectionsGridSkeleton() {
   return (
     <div className='grid grid-cols-4 gap-3.5'>
@@ -34,6 +36,10 @@ function CollectionsGridSkeleton() {
   )
 }
 
+/**
+ * Homepage "Collections" section. The heading renders immediately; the grid streams in
+ * behind `<Suspense>`, showing the skeleton until the data is ready.
+ */
 export default function Collections() {
   return (
     <section className='collections-sections w-full grid'>

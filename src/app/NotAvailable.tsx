@@ -1,4 +1,7 @@
 
+/**
+ * Full-screen "Something went wrong" message. (The `error` and `hasAPIFailure` props are not used yet.)
+ */
 export default function NotAvailable({error,hasAPIFailure}:{error:string,hasAPIFailure:boolean}) {
   return (
     <section className="h-screen bg-black/80 relative">

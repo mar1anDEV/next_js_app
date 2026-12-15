@@ -11,6 +11,10 @@ interface VideoPlayerProps {
   backgroundImage?: string
 }
 
+/**
+ * Background HLS (.m3u8) video player using hls.js, picking the highest quality.
+ * Falls back to native HLS on Safari, and to `backgroundImage` if the video element is missing.
+ */
 export default function VideoPlayer({ src, muted = false, autoPlay = true, loop = true, backgroundImage }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [imageBackup, setImageBackup] = useState(false)

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { appName } from "@/constants/navigation";
 
+/**
+ * Site footer: logo, navigation and info links, copyright and TMDB attribution.
+ */
 function Footer() {
   const date = new Date().getFullYear();
   return (

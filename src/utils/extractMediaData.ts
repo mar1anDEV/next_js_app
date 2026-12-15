@@ -3,6 +3,10 @@ import { formaTime } from "./formaTime";
 import { getCertification } from "./getCertification";
 import { formatMoney,getNetProfit} from "./formatFinancialValue";
 
+/**
+ * Picks the best YouTube trailer: official first, then highest resolution, then newest.
+ * @returns An array with at most one trailer, or an empty array
+ */
 function pickBestTrailer(videos: TMDBItemResponse['videos']){
     const trailers = videos?.results.filter((v)=> v.site === 'YouTube' && v.type === 'Trailer') ?? []
 
@@ -15,6 +19,12 @@ function pickBestTrailer(videos: TMDBItemResponse['videos']){
     return best ? [{id: best.id, key: best.key, name: best.name, type: best.type}] : []
 }
 
+/**
+ * Turns a raw TMDB details response into the flat shape the watch pages use
+ * (title, year, runtime, rating out of 5, cast, director, finances, images, trailer, keywords...).
+ * @param _object Response from `getMediaDetails`
+ * @param media_type `movie` or `tv` (movies and shows store some fields under different names)
+ */
 export default function MediaData(_object:TMDBItemResponse,media_type:string){
 
     const isMovie = media_type === 'movie'

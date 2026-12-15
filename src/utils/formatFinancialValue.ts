@@ -1,3 +1,7 @@
+/**
+ * Formats a number in short notation, e.g. `165000000` → `165M`.
+ * @returns `{ withSuffix: "165M", numeric: "165" }`
+ */
 export function formatMoney(amount:number) {
   const parts = new Intl.NumberFormat(
     "en-US",{
@@ -17,11 +21,17 @@ export function formatMoney(amount:number) {
 
 
 
+/**
+ * Revenue minus budget. Negative means the title lost money.
+ */
 export function getNetProfit(revenue: number, budget: number): number {
   const net_profit = revenue - budget
   return net_profit;
 }
 
+/**
+ * Net profit as a percentage of revenue.
+ */
 export function getNetMargin(net_profit: number, revenue: number): number {
   const net_margin = (net_profit / revenue) * 100
   return net_margin 

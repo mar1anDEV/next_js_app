@@ -13,6 +13,11 @@ interface MultiSearchResult {
     media_type: string
 }
 
+/**
+ * GET /api/search?query=...
+ * Searches TMDB (movies + shows), then fetches full details for each result so the
+ * search UI has genres, budget and `belongs_to_collection`. Runs on the server to keep the token private.
+ */
 export async function GET(req: NextRequest) {
     const query = req.nextUrl.searchParams.get("query") ?? ""
 

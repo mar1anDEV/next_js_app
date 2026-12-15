@@ -22,6 +22,10 @@
     description: "",
   }
 
+  /**
+   * Root layout for every page: loads the Outfit and Oswald fonts and global styles,
+   * then hands the page to `ClientLayout` (navbar, footer, providers).
+   */
   export default function RootLayout({
     children,
   }: {

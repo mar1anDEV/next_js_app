@@ -9,6 +9,10 @@ interface ClientProps {
   type: 'movie' | 'tv'
 }
 
+/**
+ * TV show watch page UI: backdrop slider, hero info and trailer player.
+ * Same as the movie page but without the details panel.
+ */
 function Client({ data, type }: ClientProps) {
   const dataItem = MediaData(data,"tv")
 

@@ -8,6 +8,9 @@ interface TrailerProp {
 }
 
 
+/**
+ * Full-screen modal that plays a YouTube trailer (muted autoplay).
+ */
 function TrailerTabel({id,title,onClose}:TrailerProp) {
 
     

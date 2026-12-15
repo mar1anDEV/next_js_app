@@ -10,6 +10,14 @@ const headers = {
 }
 
 
+/**
+ * Shared GET helper for every TMDB request.
+ * Adds the auth header and caches the response with Next.js for `revalidate` seconds.
+ * @param path TMDB path after `/3`, e.g. `/movie/popular?page=1`
+ * @param revalidate How long (in seconds) Next.js may reuse the cached response
+ * @returns The parsed JSON on success. On failure it returns the HTTP status number (e.g. `404`)
+ *          instead of throwing, so callers should check `typeof result === 'object'`.
+ */
 async function tmdbFetch(path: string, revalidate: number) {
 
   const res = await fetch(`${BASE_URL}${path}`, {
@@ -23,6 +31,9 @@ async function tmdbFetch(path: string, revalidate: number) {
   return res.json()}
 }
 
+/**
+ * Builds the TMDB auth headers. (Currently unused: `tmdbFetch` uses the `headers` constant.)
+ */
 function getHeaders(){
     return {
       accept: 'application/json',
@@ -31,22 +42,51 @@ function getHeaders(){
 }
 
 
+/**
+ * Fetches a TMDB list endpoint, e.g. popular / top_rated / now_playing. Cached for 1 hour.
+ * @param type `movie` or `tv`
+ * @param endParam The list name, e.g. `popular`
+ * @param page Page number (20 results per page)
+ * @returns `{ page, results, total_pages, total_results }`: summaries only, no `belongs_to_collection`
+ */
 export function getMediaList(type: string, endParam: string, page = 1) {
   return tmdbFetch(`/${type}/${endParam}?page=${page}`, 3600)
 }
 
+/**
+ * Fetches trending movies or shows for the day or week. Cached for 1 hour.
+ * @param type `movie`, `tv` or `all`
+ * @param timeWindow `day` or `week`
+ * @param page Page number
+ */
 export function getCards(type: string, timeWindow: 'day' | 'week', page = 1) {
   return tmdbFetch(`/trending/${type}/${timeWindow}?page=${page}`, 3600)
 }
 
+/**
+ * Fetches upcoming releases. Cached for 1 hour.
+ * @param type `movie` (TMDB has no upcoming endpoint for `tv`)
+ * @param page Page number
+ */
 export function getUpcoming(type: string, page = 1) {
   return tmdbFetch(`/${type}/upcoming?page=${page}`, 3600)
 }
 
+/**
+ * Fetches one collection (film series) with all its films. Cached for 24 hours.
+ * @param id TMDB collection id
+ * @returns `{ id, name, overview, poster_path, backdrop_path, parts[] }`, or a status number on failure
+ */
 export function getCollection(id: number) {
   return tmdbFetch(`/collection/${id}`, 86400)
 }
 
+/**
+ * Fetches full details for one movie or show, plus credits, images, videos, reviews and more
+ * (via `append_to_response`). Heavy: use it for detail pages, not for scanning many titles. Cached for 24 hours.
+ * @param type `movie` or `tv`
+ * @param id TMDB id
+ */
 export function getMediaDetails(type: string, id: number) {
   const isMovie = type === 'movie'
 

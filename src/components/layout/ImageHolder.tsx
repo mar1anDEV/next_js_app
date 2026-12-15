@@ -13,12 +13,19 @@ type TmdbImage = {
 
 const BASE_URL_TMDB = "https://image.tmdb.org/t/p/original"
 
-// TMDB images if there are any, otherwise the fallback URL (already a full URL), otherwise nothing
+/**
+ * Turns TMDB image objects into full URLs. Falls back to `fallback` (already a full URL)
+ * when there are no images, or returns `[]` when there is neither.
+ */
 function toUrls(images?: TmdbImage[], fallback?: string): string[] {
     if (images && images.length > 0) return images.map((img) => BASE_URL_TMDB + img.file_path)
     return fallback ? [fallback] : []
 }
 
+/**
+ * Watch-page background: a fading slider of backdrops (posters on mobile) with dark gradients
+ * on top so the text stays readable.
+ */
 export default function ImageHolder({bgImages,postersImages,fallBackImages}: {bgImages?: TmdbImage[],postersImages?: TmdbImage[],fallBackImages?: FallBackImages}){
 
     const backdropUrls = toUrls(bgImages, fallBackImages?.backdrop_path)

@@ -11,6 +11,10 @@ const localPanelBtn = [
     {showDisplay: 'Statistics',trigger: 'deep-stats'},
 ]
 
+/**
+ * Tabbed details panel under the player (Overview, Cast, Reviews, More like this, Statistics):
+ * genres, runtime, credits, release, language and budget / revenue / profit.
+ */
 export default function Panel({description,genre,runtime,budget,revenue,profit,director,writers,staring,release,language,mediaType}:
 
     {description:string,genre:Genre[],director:any,staring:any,writers:any,runtime:string,budget:string,revenue:string,profit:string,release?:string,language:string,mediaType?: 'movie' | 'tv'}){
