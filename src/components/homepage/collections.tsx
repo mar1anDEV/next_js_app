@@ -26,7 +26,6 @@ async function CollectionsGrid() {
 
   const collections = await getCollections(popularData)
 
-  console.log(collections)
 
   return (
     <div className='grid grid-cols-4 gap-3.5'>

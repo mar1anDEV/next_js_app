@@ -79,7 +79,6 @@ function collectionCard({themeIndex,collectionId,collectionLength,collectionTitl
     // % wraps around, so a 5th card would reuse the 1st theme instead of crashing.
     const theme = CARD_THEMES[themeIndex % CARD_THEMES.length]
     const colors = posterColors(theme, stackSize)
-    console.log(collectionBgImagePath)
     return (
     <Link href={`/collections/${collectionId}`} className='collection-card block h-full min-h-54 rounded-2xl relative overflow-hidden group border border-white/10'>
         <div className='bg-layer absolute inset-0 bg-[#141414]'></div>
