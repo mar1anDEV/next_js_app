@@ -4,15 +4,16 @@ import CarouselClient from "./CarouselClient"
 
 
 interface CarouselProps {
-    header: string
+    header: string,
+    hasBtnGroup: boolean
 } 
 
 
 
-export default async function Carousel({header}:CarouselProps){
+export default async function Carousel({header,hasBtnGroup}:CarouselProps){
     return(
         <section className="">
-            <CarouselClient carouselHeaderTitle={header} items={[]}></CarouselClient>
+            <CarouselClient hasButtonGroup={hasBtnGroup}  carouselHeaderTitle={header} items={[]}></CarouselClient>
         </section>
     )
 }

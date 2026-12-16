@@ -10,7 +10,7 @@ export default function HomePage() {
       <Hero></Hero>
       <div className="w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto flex flex-col gap-8">
         <Collections />
-        <Carousel header="Trending"/>
+        <Carousel hasBtnGroup={true} header="Trending"/>
       </div>
     </div>
   )
