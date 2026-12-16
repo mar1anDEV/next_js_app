@@ -11,7 +11,8 @@ import type { Swiper as SwiperType } from
 interface CarouselProps{
     items: any[],
     carouselHeaderTitle: string,
-    hasButtonGroup: boolean
+    hasButtonGroup: boolean,
+    dayItems?: any[]
 }
 
 const SwiperConfig = {
@@ -31,7 +32,10 @@ const SwiperConfig = {
     }
 
 
-export default function CarouselClient({items,carouselHeaderTitle,hasButtonGroup}:CarouselProps){
+export default function CarouselClient({items,dayItems,carouselHeaderTitle,hasButtonGroup}:CarouselProps){
+
+    // Which trending list is shown; same name TMDB and getCards use
+    const [timeWindow, setTimeWindow] = useState<'week' | 'day'>('week')
 
     const[swiper, setSwiper] = useState<SwiperType | null>(null)
 

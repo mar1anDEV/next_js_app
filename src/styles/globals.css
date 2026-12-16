@@ -95,3 +95,26 @@ body {
     animation: none !important;
   }
 }
+/*
+ * Carousel: pre-size slides before Swiper's JS runs (server HTML / first paint).
+ * Swiper's base CSS makes every slide width:100%, so without this the row shows
+ * one giant card until hydration. Once Swiper adds .swiper-initialized it sets
+ * inline widths itself and these rules stop matching.
+ * KEEP IN SYNC with SwiperConfig.breakpoints in CarouselClient.tsx.
+ */
+.carousel-track {
+  --per-view: 2;
+  --gap: 10px;
+}
+@media (min-width: 500px)  { .carousel-track { --per-view: 3; } }
+@media (min-width: 768px)  { .carousel-track { --per-view: 5; } }
+@media (min-width: 1024px) { .carousel-track { --per-view: 6; } }
+@media (min-width: 1280px) { .carousel-track { --per-view: 7; } }
+@media (min-width: 1440px) { .carousel-track { --per-view: 9; } }
+@media (min-width: 1600px) { .carousel-track { --per-view: 10; } }
+@media (min-width: 2560px) { .carousel-track { --per-view: 12; } }
+
+.carousel-track .swiper:not(.swiper-initialized) .swiper-slide {
+  width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  margin-right: var(--gap);
+}
