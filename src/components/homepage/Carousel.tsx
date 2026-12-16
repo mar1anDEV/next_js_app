@@ -11,7 +11,7 @@ interface CarouselProps {
 
 export default async function Carousel({header}:CarouselProps){
     return(
-        <section className="bg-amber-400">
+        <section className="">
             <CarouselClient carouselHeaderTitle={header} items={[]}></CarouselClient>
         </section>
     )
