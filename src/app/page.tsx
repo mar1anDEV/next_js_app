@@ -4,6 +4,7 @@ import Hero from "@/components/hero/heroHomepage/Hero"
 import Collections from "@/components/homepage/collections"
 import TrendingCarousel from "@/components/homepage/TrendingCarousel"
 import CarouselSkeleton from "@/components/homepage/CarouselSkeleton"
+import Spotlight from "@/components/homepage/Spotlight"
 
 /** Homepage canonical URL; title and description come from the defaults in layout.tsx. */
 export const metadata: Metadata = {
@@ -23,6 +24,10 @@ export default async function HomePage() {
         <Collections />
         <Suspense fallback={<CarouselSkeleton header="Trending" hasButtonGroup />}>
           <TrendingCarousel />
+        </Suspense>
+        {/* Featured title; streams in on its own so it never blocks the sections above */}
+        <Suspense fallback={<div aria-hidden className="min-h-80 bg-white/5 animate-pulse motion-reduce:animate-none" />}>
+          <Spotlight />
         </Suspense>
       </div>
     </div>

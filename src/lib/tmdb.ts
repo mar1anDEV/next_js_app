@@ -54,6 +54,17 @@ export function getMediaList(type: string, endParam: string, page = 1) {
 }
 
 /**
+ * Highest-rated well-known movies (TMDB discover). `vote_count.gte=5000` filters out
+ * obscure titles that sit at the top of "top rated" with only a handful of votes. Cached for 1 hour.
+ * @returns `{ page, results, total_pages, total_results }`, or a status number on failure
+ */
+export function getMediaFiltered(){
+  return tmdbFetch(`/discover/movie?sort_by=vote_average.desc&vote_count.gte=5000&include_adult=false&language=en-US&page=1`, 3600)
+}
+
+
+
+/**
  * Fetches trending movies or shows for the day or week. Cached for 1 hour.
  * @param type `movie`, `tv` or `all`
  * @param timeWindow `day` or `week`
