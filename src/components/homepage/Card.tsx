@@ -14,11 +14,12 @@ interface CardProps{
 
 export default function Card({index,id,imagePath,rating,mediaTitle,mediaDate,mediaGenre,mediaType}: CardProps){
     return (
-        <Link className="group flex flex-col max-w-45" href={`/watch/${mediaType}/${id}`}>
+        // w-full: fills its slide at every width (a fixed max-w-45 left growing gaps on wide screens)
+        <Link className="group flex flex-col w-full" href={`/watch/${mediaType}/${id}`}>
         <div className="rounded-[14px] border border-white/8 w-full aspect-2/3">
             <div className="w-full h-full relative rounded-[14px] overflow-hidden">
                 <div className="img-holder absolute inset-0">
-                    <Image loading="lazy" src={`https://image.tmdb.org/t/p/w342${imagePath}`} alt={`${mediaTitle} ${mediaType === 'tv' ? 'series' : 'movie'} poster`}  fill sizes="(min-width: 1024px) 180px, 45vw" className="object-cover rounded-[14px] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"/>
+                    <Image loading="lazy" src={`https://image.tmdb.org/t/p/w342${imagePath}`} alt={`${mediaTitle} ${mediaType === 'tv' ? 'series' : 'movie'} poster`}  fill sizes="(min-width: 640px) 200px, (min-width: 480px) 33vw, 50vw" className="object-cover rounded-[14px] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"/>
                 </div>
                 {/* Darkens a bit on hover so the play button reads on bright posters */}
                 <div className="absolute inset-0 rounded-[14px] bg-black/10 group-hover:bg-black/35 group-focus-visible:bg-black/35 transition-colors duration-300 motion-reduce:transition-none pointer-events-none">

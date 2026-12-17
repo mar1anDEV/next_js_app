@@ -21,15 +21,20 @@ interface CarouselProps{
 }
 
 const SwiperConfig = {
-        breakpoints: {            
-            320: { slidesPerView: 2,slidesPerGroup: 2 ,spaceBetween: 10},   
-            500: { slidesPerView: 3, slidesPerGroup: 3 ,spaceBetween: 10 },
-            768: {slidesPerView: 5, slidesPerGroup:5,spaceBetween: 10},
-            1024: {slidesPerView: 6, slidesPerGroup: 6, spaceBetween: 10},
-            1280: {slidesPerView: 7, slidesPerGroup: 7, spaceBetween: 10},
-            1440: {slidesPerView: 9, slidesPerGroup: 9, spaceBetween: 10},
-            1600: {slidesPerView: 10, slidesPerGroup: 10, spaceBetween: 10},
-            2560: {slidesPerView: 12, slidesPerGroup: 12, spaceBetween: 10}
+        // Tuned so a card stays ~140–200px wide at every screen width (it used to dip to 129px at 1440).
+        // Comment = card width at the start of each range. KEEP IN SYNC with globals.css + CarouselSkeleton
+        breakpoints: {
+            320:  { slidesPerView: 2,  slidesPerGroup: 2,  spaceBetween: 10 }, // ~139px
+            480:  { slidesPerView: 3,  slidesPerGroup: 3,  spaceBetween: 10 }, // ~143px
+            640:  { slidesPerView: 4,  slidesPerGroup: 4,  spaceBetween: 10 }, // ~144px
+            820:  { slidesPerView: 5,  slidesPerGroup: 5,  spaceBetween: 10 }, // ~150px
+            1024: { slidesPerView: 6,  slidesPerGroup: 6,  spaceBetween: 10 }, // ~157px
+            1280: { slidesPerView: 7,  slidesPerGroup: 7,  spaceBetween: 10 }, // ~147px (page gutters grow here)
+            1536: { slidesPerView: 8,  slidesPerGroup: 8,  spaceBetween: 10 }, // ~159px
+            1800: { slidesPerView: 9,  slidesPerGroup: 9,  spaceBetween: 10 }, // ~170px
+            2048: { slidesPerView: 10, slidesPerGroup: 10, spaceBetween: 10 }, // ~177px
+            2300: { slidesPerView: 11, slidesPerGroup: 11, spaceBetween: 10 }, // ~183px
+            2560: { slidesPerView: 12, slidesPerGroup: 12, spaceBetween: 10 }, // ~188px
         },
         speed : 500,
         watchOverflow: true,
@@ -73,8 +78,8 @@ export default function CarouselClient({items,dayItems,carouselHeaderTitle,hasBu
     const list= windowState === 'week' ? items : dayItems;
     return (
         <div className='py-4 flex flex-col items-center justify-around'>
-            <div className='header w-full flex flex-row justify-between'>
-                <div className='header-content flex flex-row'>
+            <div className='header w-full flex flex-row items-center justify-between gap-3'>
+                <div className='header-content flex flex-row items-center min-w-0'>
                     <h2 id={headingId} className='text-white text-2xl font-bold'>{carouselHeaderTitle}</h2>
                     
                         {hasButtonGroup ? (
@@ -101,7 +106,8 @@ export default function CarouselClient({items,dayItems,carouselHeaderTitle,hasBu
                     ) : null}
                     
                 </div>
-                <div className='btns flex gap-2'>
+                {/* Arrows only from md: phones swipe, and the row is too narrow for title + toggle + arrows */}
+                <div className='btns hidden md:flex gap-2'>
                     <button type='button' aria-label='Previous' disabled={!canGoPrev} onClick={()=> swiper?.slidePrev()} className='cursor-pointer size-11 flex items-center justify-center rounded-xl bg-[#1b1b1b] border border-white/20 text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-default disabled:hover:bg-[#1b1b1b]'>
                         <ChevronLeft className='size-[18px]' strokeWidth={2.2} />
                     </button>

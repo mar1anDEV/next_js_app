@@ -116,12 +116,15 @@ body {
   --per-view: 2;
   --gap: 10px;
 }
-@media (min-width: 500px)  { .carousel-track { --per-view: 3; } }
-@media (min-width: 768px)  { .carousel-track { --per-view: 5; } }
+@media (min-width: 480px)  { .carousel-track { --per-view: 3; } }
+@media (min-width: 640px)  { .carousel-track { --per-view: 4; } }
+@media (min-width: 820px)  { .carousel-track { --per-view: 5; } }
 @media (min-width: 1024px) { .carousel-track { --per-view: 6; } }
 @media (min-width: 1280px) { .carousel-track { --per-view: 7; } }
-@media (min-width: 1440px) { .carousel-track { --per-view: 9; } }
-@media (min-width: 1600px) { .carousel-track { --per-view: 10; } }
+@media (min-width: 1536px) { .carousel-track { --per-view: 8; } }
+@media (min-width: 1800px) { .carousel-track { --per-view: 9; } }
+@media (min-width: 2048px) { .carousel-track { --per-view: 10; } }
+@media (min-width: 2300px) { .carousel-track { --per-view: 11; } }
 @media (min-width: 2560px) { .carousel-track { --per-view: 12; } }
 
 .carousel-track .swiper:not(.swiper-initialized) .swiper-slide {
