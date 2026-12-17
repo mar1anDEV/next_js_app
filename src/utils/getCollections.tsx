@@ -15,26 +15,19 @@ interface ObjResponse{
  */
 export default async function getCollections({results}:ObjResponse){
 
-    const ids = []
+    // All movie details in parallel (was one request after another: 20 round trips in a row)
+    const movies = await Promise.all(results.map((result) => getMediaDetails('movie', result.id)))
 
-    for(const result of results){
-        const movie = await getMediaDetails('movie',result.id);
-
-        if(movie.belongs_to_collection){
-            ids.push(movie.belongs_to_collection.id)
-        }
-    }
+    const ids = movies
+        .map((movie) => (typeof movie === 'object' ? movie.belongs_to_collection?.id : undefined))
+        .filter((id): id is number => typeof id === 'number')
 
     const uniqueIds = [...new Set(ids)]
-    const collections = []
 
-    for(const id of uniqueIds){
-        const collection = await getCollection(id)
+    // All collections in parallel too; keep the order of the popular list
+    const fetched = await Promise.all(uniqueIds.map((id) => getCollection(id)))
 
-        if(typeof collection === 'object' && collection.parts.length >= 2 && collection.parts.length <= 4){
-            collections.push(collection)
-        }
-    }
-
-    return collections
+    return fetched.filter(
+        (collection) => typeof collection === 'object' && collection.parts.length >= 2 && collection.parts.length <= 4,
+    )
 }

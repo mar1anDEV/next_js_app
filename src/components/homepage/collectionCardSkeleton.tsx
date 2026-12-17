@@ -4,7 +4,7 @@
  */
 export default function CollectionCardSkeleton() {
     return (
-        <div aria-hidden className='relative h-full min-h-54 rounded-2xl border border-white/10 bg-[#141414] p-4 animate-pulse motion-reduce:animate-none'>
+        <div aria-hidden className='@container relative h-full min-h-54 2xl:min-h-60 rounded-2xl border border-white/10 bg-[#141414] p-4 animate-pulse motion-reduce:animate-none'>
             <div className='flex flex-col h-full'>
                 <div className='flex flex-row flex-1 min-h-0'>
                     <div className='flex-1'>
@@ -12,10 +12,10 @@ export default function CollectionCardSkeleton() {
                         <div className='h-3 w-20 rounded bg-white/10' />
                     </div>
                     {/* Poster stack: pinned right and centered vertically, like CollectionCard */}
-                    <div className='absolute inset-y-0 right-11 flex items-center justify-end -space-x-18'>
-                        <div className='relative shrink-0 w-24 aspect-2/3 rounded-lg bg-[#1c1c1c] -rotate-8 origin-bottom' />
-                        <div className='relative shrink-0 w-24 aspect-2/3 rounded-lg bg-[#242424] rotate-0 origin-bottom' />
-                        <div className='relative shrink-0 w-24 aspect-2/3 rounded-lg bg-[#1c1c1c] rotate-8 origin-bottom' />
+                    <div className='absolute top-0 bottom-12 right-[8cqw] flex items-center justify-end [--pw:clamp(4.25rem,27cqw,6rem)] -space-x-[calc(var(--pw)*0.75)]'>
+                        <div className='relative shrink-0 w-(--pw) aspect-2/3 rounded-lg bg-[#1c1c1c] -rotate-8 origin-bottom' />
+                        <div className='relative shrink-0 w-(--pw) aspect-2/3 rounded-lg bg-[#242424] rotate-0 origin-bottom' />
+                        <div className='relative shrink-0 w-(--pw) aspect-2/3 rounded-lg bg-[#1c1c1c] rotate-8 origin-bottom' />
                     </div>
                 </div>
                 {/* Title + "x films • years" (same heights as text-xl and text-sm lines) */}

@@ -4,6 +4,12 @@ import getCollections from '@/utils/getCollections'
 import CollectionCard from './collectionCard'
 import CollectionCardSkeleton from './collectionCardSkeleton'
 
+/** The fields of a collection's film ("part") that the cards use. */
+interface CollectionPart {
+  release_date?: string
+  poster_path?: string | null
+}
+
 /**
  * Earliest and latest release year of a collection's films.
  * Skips unreleased films (empty `release_date`). Returns `undefined` if none have a date.
@@ -28,21 +34,55 @@ async function CollectionsGrid() {
 
 
   return (
-    <div className='grid grid-cols-4 gap-3.5'>
-        {collections.slice(0, 4).map((collection, index)=>(
-          <CollectionCard themeIndex={index} collectionBackdropPath={collection.backdrop_path ? `https://image.tmdb.org/t/p/w780${collection.backdrop_path}` : null} collectionBgImagePath={collection.parts.map((eachPart:any)=>`https://image.tmdb.org/t/p/w185${eachPart.poster_path}`)} fcollectionDate={yearRange(collection.parts)?.first} lcollectionDate={yearRange(collection.parts)?.last} collectionTitle={collection.name} collectionLength={collection.parts.length} collectionId={collection.id} key={collection.id}></CollectionCard>
-        ))}
+    <div className={gridClass}>
+        {collections.slice(0, 4).map((collection, index)=>{
+          // Films in release order (TMDB returns them unsorted); unreleased ones (no date) go last
+          const parts: CollectionPart[] = [...collection.parts].sort((a: CollectionPart, b: CollectionPart) =>
+            (a.release_date || '9999').localeCompare(b.release_date || '9999'))
+          const years = yearRange(parts)
+          return (
+            <div key={collection.id} className={cardSlotClass}>
+              <CollectionCard
+                themeIndex={index}
+                collectionId={collection.id}
+                collectionTitle={collection.name}
+                collectionLength={parts.length}
+                fcollectionDate={years?.first}
+                lcollectionDate={years?.last}
+                collectionBackdropPath={collection.backdrop_path ? `https://image.tmdb.org/t/p/w780${collection.backdrop_path}` : null}
+                // Only films that have a poster (TMDB can return null, which made ".../w185null" URLs)
+                collectionBgImagePath={parts.filter((p) => p.poster_path).map((p) => `https://image.tmdb.org/t/p/w185${p.poster_path}`)}
+              />
+            </div>
+          )
+        })}
     </div>
   )
 }
+
+/**
+ * Phones: one swipeable row (cards 80% wide, so the next one peeks in, snapping per card).
+ * The row bleeds to the screen edges (-mx-4 px-4) so cards scroll from edge to edge.
+ * sm: 2 columns · xl: 4 columns.
+ */
+const gridClass =
+  'flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-1 [scrollbar-width:none] ' +
+  'sm:grid sm:grid-cols-2 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 xl:grid-cols-4'
+
+/** One card's slot: fixed width in the phone row, grid cell from sm up. */
+const cardSlotClass = 'w-[80%] max-w-88 shrink-0 snap-start sm:w-auto sm:max-w-none'
 
 /**
  * Four pulsing placeholder cards, shown while `CollectionsGrid` is still fetching.
  */
 function CollectionsGridSkeleton() {
   return (
-    <div className='grid grid-cols-4 gap-3.5'>
-        {[0, 1, 2, 3].map((i) => <CollectionCardSkeleton key={i} />)}
+    <div className={gridClass}>
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className={cardSlotClass}>
+            <CollectionCardSkeleton />
+          </div>
+        ))}
     </div>
   )
 }

@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
-import { getCollection } from '@/lib/tmdb'
 import Image from 'next/image'
 interface CardTheme {
     tint: string    // gradient start, fades to #141414 at 75%
@@ -80,7 +79,9 @@ function collectionCard({themeIndex,collectionId,collectionLength,collectionTitl
     const theme = CARD_THEMES[themeIndex % CARD_THEMES.length]
     const colors = posterColors(theme, stackSize)
     return (
-    <Link href={`/collections/${collectionId}`} className='collection-card block h-full min-h-54 rounded-2xl relative overflow-hidden group border border-white/10'>
+    // @container: the stack and title size themselves from the CARD's width (cqw), not the screen's,
+    // so the card looks right in a 4-col grid, a 2-col grid and the phone row alike
+    <Link href={`/collections/${collectionId}`} className='collection-card @container block h-full min-h-54 2xl:min-h-60 rounded-2xl relative overflow-hidden group border border-white/10 focus-visible:outline-2 focus-visible:outline-amber-400'>
         <div className='bg-layer absolute inset-0 bg-[#141414]'></div>
         <div
             className='glow-layer absolute inset-0 bg-linear-135 from-(--tint) to-[#141414] to-75%'
@@ -102,31 +103,35 @@ function collectionCard({themeIndex,collectionId,collectionLength,collectionTitl
             <div className='flex flex-col h-full'>
                 <div className='flex flex-row flex-1 min-h-0'>
                     <div className='flex-1'>
-                        <h3 className='text-[11px] font-bold uppercase tracking-[2px] text-amber-400'>COLLECTION</h3>
+                        {/* A label, not a heading: the title below is the card's heading */}
+                        <p className='text-xs font-bold uppercase tracking-[2px] text-amber-400'>Collection</p>
                     </div>
-                    {/* Stack is pinned to the right edge and centered vertically, independent of the text */}
-                    <div aria-hidden className='absolute inset-y-0 right-11 flex items-center justify-end -space-x-18'>
+                    {/* Stack is pinned to the right edge and centered vertically in the area ABOVE the title
+                        (bottom-12), so a wide 4-poster fan never dips into the title line.
+                        --pw = poster width: 27% of the card, between 68px and 96px. The overlap (75% of a poster)
+                        and the right offset follow it, so the whole stack scales as one piece */}
+                    <div aria-hidden className='absolute top-0 bottom-12 right-[8cqw] flex items-center justify-end [--pw:clamp(4.25rem,27cqw,6rem)] -space-x-[calc(var(--pw)*0.75)]'>
                         {stack.map((layout, i) => (
                             <div key={i}
                                 style={{ backgroundColor: colors[i] }}
-                                className={`relative shrink-0 w-24 aspect-2/3 rounded-lg origin-bottom shadow-[-6px_6px_16px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out motion-reduce:transition-none ${layout}`}>
-                                
-                                <Image
-                                    src={collectionBgImagePath[i]}
-                                    alt=''
-                                    fill
-                                    sizes='96px'
-                                    loading='lazy'
-                                    className='object-cover rounded-lg border-0 outline-none'
-                                />
-                            
+                                className={`relative shrink-0 w-(--pw) aspect-2/3 rounded-lg origin-bottom shadow-[-6px_6px_16px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out motion-reduce:transition-none ${layout}`}>
+                                {/* No poster from TMDB: the themed colour block stays as a placeholder */}
+                                {collectionBgImagePath[i] && (
+                                    <Image
+                                        src={collectionBgImagePath[i]}
+                                        alt=''
+                                        fill
+                                        sizes='96px'
+                                        loading='lazy'
+                                        className='object-cover rounded-lg border-0 outline-none'
+                                    />
+                                )}
                             </div>
                         ))}
-                        
                     </div>
                 </div>
                 <div className='card-footer relative z-10 flex flex-col shrink-0 pt-2 max-w-[55%]'>
-                    <h3 title={collectionTitle} className='text-xl font-bold text-white line-clamp-1'>{collectionTitle.replace(/(\s+(Collections?|Prequels?|\([^)]*\)))+$/i, '')}</h3>
+                    <h3 title={collectionTitle} className='text-lg @[20rem]:text-xl font-bold text-white line-clamp-2 leading-tight'>{collectionTitle.replace(/(\s+(Collections?|Prequels?|\([^)]*\)))+$/i, '')}</h3>
                     <p className='flex items-center gap-1 text-sm text-white/60'>
                         {collectionLength} <span className=''>films</span>
                         {fcollectionDate && (
