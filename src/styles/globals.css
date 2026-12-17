@@ -3,6 +3,13 @@
 @theme{
     --font-sans: 'Outfit', sans-serif;
     --font-display: 'Oswald', sans-serif;
+    /* Carousel cards: fade + rise. "both" keeps a delayed card hidden until its turn */
+    --animate-fade-up: fade-up 400ms ease-out both;
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
 }
 
 :root {
@@ -117,4 +124,32 @@ body {
 .carousel-track .swiper:not(.swiper-initialized) .swiper-slide {
   width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
   margin-right: var(--gap);
+}
+
+/*
+ * Carousel pagination dots (Swiper Pagination module).
+ * Swiper puts the dots absolute at the bottom of .swiper, so reserve room
+ * under the cards or they'd sit on top of the titles.
+ */
+.carousel-track .swiper {
+  padding-bottom: 32px;
+  --swiper-pagination-bottom: 4px;
+  --swiper-pagination-color: #fbbf24;                 /* active dot: amber, like the rest of the UI */
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.25;
+  /* Thin bars instead of round dots */
+  --swiper-pagination-bullet-width: 16px;
+  --swiper-pagination-bullet-height: 3px;
+  --swiper-pagination-bullet-border-radius: 1px;
+  --swiper-pagination-bullet-horizontal-gap: 4px;
+}
+/* dynamicBullets shrinks neighbours with scale(), which would make 3px bars 1px tall.
+   Keep every bar full size and fade the outer ones instead */
+.carousel-track .swiper-pagination-bullets-dynamic .swiper-pagination-bullet {
+  transform: none;
+  transition: opacity 200ms, background-color 200ms;
+}
+.carousel-track .swiper-pagination-bullets-dynamic .swiper-pagination-bullet-active-prev-prev,
+.carousel-track .swiper-pagination-bullets-dynamic .swiper-pagination-bullet-active-next-next {
+  opacity: 0.12;
 }

@@ -41,6 +41,7 @@ export default function PlayerSectionDesktop({
             {activeTrailer ? (
               <WatchPlayer
                 source={`https://www.youtube.com/embed/${activeTrailer.key}`}
+                title={`${dataItem.title}: ${activeTrailer.name ?? 'Trailer'}`}
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center uppercase">
@@ -53,9 +54,9 @@ export default function PlayerSectionDesktop({
           <div className="mt-4 flex flex-col py-2">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div className="min-w-0">
-                <h1 className="text-xl font-bold text-white md:text-2xl">
+                <h2 className="text-xl font-bold text-white md:text-2xl">
                   {dataItem.title}
-                </h1>
+                </h2>
 
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-white/55">
                   {dataItem.release_date && (

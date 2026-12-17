@@ -53,10 +53,10 @@ function CollectionsGridSkeleton() {
  */
 export default function Collections() {
   return (
-    <section className='collections-sections w-full grid'>
+    <section aria-labelledby='collections-heading' className='collections-sections w-full grid'>
         {/* Outside Suspense: renders immediately */}
         <div className='flex flex-row justify-between items-center py-6'>
-            <h1 className='text-white text-2xl font-bold'>Collections</h1>
+            <h2 id='collections-heading' className='text-white text-2xl font-bold'>Collections</h2>
             <div className='text-[16px] font-semibold text-amber-400'>All collections</div>
         </div>
         {/* Inside Suspense: skeleton first, real cards once the data is ready */}

@@ -37,8 +37,8 @@ function Footer() {
               </div>
               <div>
                 <p className='text-[#FFA500] text-xs font-bold tracking-widest mb-4'>INFO</p>
-                <a href='https://github.com/mar1anDEV' target='_blank' rel='noreferrer' className='text-gray-400 text-sm block mb-3 hover:text-[#FFA500] transition-colors duration-200'>GitHub</a>
-                <a href='https://www.themoviedb.org/' target='_blank' rel='noreferrer' className='text-gray-400 text-sm block mb-3 hover:text-[#FFA500] transition-colors duration-200'>TMDB</a>
+                <a href='https://github.com/mar1anDEV' target='_blank' rel='noopener noreferrer' className='text-gray-400 text-sm block mb-3 hover:text-[#FFA500] transition-colors duration-200'>GitHub</a>
+                <a href='https://www.themoviedb.org/' target='_blank' rel='noopener noreferrer' className='text-gray-400 text-sm block mb-3 hover:text-[#FFA500] transition-colors duration-200'>TMDB</a>
               </div>
             </div>
 
@@ -48,9 +48,9 @@ function Footer() {
         <div className='border-t border-gray-800'>
           <div className='w-[calc(100%-5rem)] xl:w-[calc(100%-12rem)] mx-auto py-4'>
             <div className='grid lg:grid-cols-3'>
-              <span className='text-gray-500 hidden lg:block text-sm whitespace-nowrap'>Built by <a className='hover:underline hover:text-[#FFA500] transition-colors duration-200' target='_blank' rel='noreferrer' href="https://github.com/mar1anDEV">mar1anDEV</a></span>
+              <span className='text-gray-500 hidden lg:block text-sm whitespace-nowrap'>Built by <a className='hover:underline hover:text-[#FFA500] transition-colors duration-200' target='_blank' rel='noopener noreferrer' href="https://github.com/mar1anDEV">mar1anDEV</a></span>
               <span className='text-gray-500 text-center text-sm whitespace-nowrap'>&#169; {date}. All rights reserved.</span>
-              <span className='text-gray-500 hidden lg:block text-end text-sm'>Data provided by <a className='hover:underline hover:text-[#FFA500] transition-colors duration-200' href="https://www.themoviedb.org/" target='_blank' rel='noreferrer'>TMDB</a>. Not affiliated with any streaming service</span>
+              <span className='text-gray-500 hidden lg:block text-end text-sm'>Data provided by <a className='hover:underline hover:text-[#FFA500] transition-colors duration-200' href="https://www.themoviedb.org/" target='_blank' rel='noopener noreferrer'>TMDB</a>. Not affiliated with any streaming service</span>
             </div>
           </div>
         </div>

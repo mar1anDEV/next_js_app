@@ -1,6 +1,30 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { getCollection } from '@/lib/tmdb'
+import { tmdbImage } from '@/constants/site'
+
+/** <head> tags for a collection: its name, overview, canonical URL and backdrop as link preview. */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
+  const data = await getCollection(Number(id))
+  if (typeof data !== 'object' || !data?.name) return { title: 'Collection not found', robots: { index: false } }
+
+  const count = data.parts?.length ?? 0
+  const description = data.overview
+    ? data.overview.length > 155 ? `${data.overview.slice(0, 152).trimEnd()}…` : data.overview
+    : `All ${count} films of ${data.name}, in one place.`
+  const image = tmdbImage(data.backdrop_path, 'w1280') ?? tmdbImage(data.poster_path, 'w780')
+  const url = `/collections/${id}`
+
+  return {
+    title: data.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: 'website', url, title: data.name, description, images: image ? [{ url: image, alt: `${data.name} backdrop` }] : undefined },
+    twitter: { card: 'summary_large_image', title: data.name, description, images: image ? [image] : undefined },
+  }
+}
 
 interface CollectionPart {
   id: number

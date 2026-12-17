@@ -74,7 +74,7 @@ export default function VideoPlayer({ src, muted = false, autoPlay = true, loop 
     />
     {imageBackup && (
       <div className="absolute inset-0">
-        <Image src={backgroundImage ?? ''} alt="Background" fill className="object-cover object-center" priority loading='eager' />
+        <Image src={backgroundImage ?? ''} alt="" fill className="object-cover object-center" priority loading='eager' />
       </div>
     )}
     </div>

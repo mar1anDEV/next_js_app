@@ -50,10 +50,13 @@ function SearchModal({ isOpen, onClose }: SearchModalProps) {
             value={searchQuery}
             onChange={(e)=> setSearchQuery(e.target.value)}
             type="text"
+            aria-label="Search movies and series"
             placeholder="What are you looking for?"
             className="w-full p-[0.65rem] ml-4 rounded-full bg-transparent outline-0 text-white placeholder-white/80"
           />
-          <X onClick={()=> onClose()} size={18} className="text-white/40 cursor-pointer absolute right-4 top-1/2 transform -translate-y-1/2" />
+          <button type="button" aria-label="Close search" onClick={()=> onClose()} className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-white/40 hover:text-white/70">
+            <X size={18} aria-hidden />
+          </button>
         </div>
         <div className={`absolute left-0 right-0 top-1/3 -z-10 rounded-xl backdrop-blur-2xl overflow-hidden transition-all duration-700 ${isSearchTableOpen ? 'opacity-100 translate-y-0 border border-white/10 bg-white/5' : 'opacity-0 -translate-y-2 pointer-events-none'}`} style={{ display: 'grid', gridTemplateRows: isSearchTableOpen ? '1fr' : '0fr' }}>
           <div style={{ overflow: 'hidden' }} className="transition-all duration-700">

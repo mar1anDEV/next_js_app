@@ -22,7 +22,7 @@ function TrailerTabel({id,title,onClose}:TrailerProp) {
             <div className='w-[95vw] xl:w-[50vw] aspect-video'>
             
                 <div className='interaction flex justify-between py-2'>
-                <h1 className='text-white text-2xl'>{title}</h1>
+                <h2 className='text-white text-2xl'>{title}</h2>
                 <button onClick={onClose} className='p-2 mb-2 rounded-full bg-white cursor-pointer' type='button' aria-label="Close trailer"><X className='text-black' size={18} aria-hidden={true}/></button>
             </div>
            

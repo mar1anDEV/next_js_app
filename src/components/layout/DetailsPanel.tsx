@@ -44,7 +44,7 @@ export default function Panel({description,genre,runtime,budget,revenue,profit,d
                         <div className="flex flex-col md:flex-row h-full gap-4">
                             <div className="flex-2">
                                 <div className="column flex flex-col gap-2 ">
-                                    <h1 className="text-white text-2xl font-bold">Storyline</h1>
+                                    <h2 className="text-white text-2xl font-bold">Storyline</h2>
                                     <p className="text-white/55 text-[16px] mt-2">
                                         {description}
                                     </p>
@@ -91,14 +91,14 @@ export default function Panel({description,genre,runtime,budget,revenue,profit,d
                                <div className="flex-1">
                                 <div className="h-full w-full rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-6 px-4 py-6 justify-center">
                                         <div className="flex flex-col gap-2">
-                                            <h1 className="text-amber-400 font-bold text-md">{directorLabel}</h1>
+                                            <h3 className="text-amber-400 font-bold text-md">{directorLabel}</h3>
                                             {director.map((d:any)=>(
                                                 <span key={d.id} className="text-white/85 text-sm">{d.name}</span>
                                             ))}
                                         </div>
 
                                         <div className="flex flex-col gap-2">
-                                            <h1 className="text-amber-400 font-bold text-md ">Writers</h1>
+                                            <h3 className="text-amber-400 font-bold text-md ">Writers</h3>
                                             {writers.length === 0 ? director.map((d:any)=>(
                                                 <span key={d.id} className="text-white/85 text-sm">{d.name}</span>
                                             )) : writers.map((w:any)=>(
@@ -107,7 +107,7 @@ export default function Panel({description,genre,runtime,budget,revenue,profit,d
                                         </div>
 
                                         <div className="flex flex-col gap-2">
-                                            <h1 className="text-amber-400 font-bold text-md">Starring</h1>
+                                            <h3 className="text-amber-400 font-bold text-md">Starring</h3>
                                             <div className="">
                                                 {staring.map((s:any, i:number)=>(
                                                <span key={s.id} className="text-white/85 text-sm">{s.name}{i < staring.length - 1 ? ', ' : ''}</span>
@@ -117,11 +117,11 @@ export default function Panel({description,genre,runtime,budget,revenue,profit,d
 
                                         <div className="flex w-full gap-12">
                                             <div className="flex flex-col gap-2">
-                                                <h1 className="text-amber-400 font-bold text-md">Release</h1>
+                                                <h3 className="text-amber-400 font-bold text-md">Release</h3>
                                                 <span className="text-white/85 text-sm">{release}</span>
                                             </div>
                                             <div className="flex flex-col gap-2">
-                                                <h1 className="text-amber-400 font-bold text-md">Language</h1>
+                                                <h3 className="text-amber-400 font-bold text-md">Language</h3>
                                                 <span className="text-white/85 text-sm">{language}</span>
                                             </div>
                                         </div>

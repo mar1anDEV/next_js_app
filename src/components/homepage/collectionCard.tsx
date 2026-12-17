@@ -113,7 +113,7 @@ function collectionCard({themeIndex,collectionId,collectionLength,collectionTitl
                                 
                                 <Image
                                     src={collectionBgImagePath[i]}
-                                    alt={`${collectionTitle}- TMDB IMAGE`}
+                                    alt=''
                                     fill
                                     sizes='96px'
                                     loading='lazy'
