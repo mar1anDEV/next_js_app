@@ -83,11 +83,6 @@ body {
     width: 100%;   
 }
 
-#navSM{
-    overflow-y: scroll!important;
-    scrollbar-width: thin
-}
-
 @keyframes shimmer {
   100% {
     transform: translateX(100%);

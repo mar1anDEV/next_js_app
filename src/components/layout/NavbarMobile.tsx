@@ -1,42 +1,70 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
-import { ChevronLeft, ChevronRight, Search } from "lucide-react"
-import SearchModal from '@/components/search/SearchModal'
+import {
+  Bookmark, ChevronLeft, ChevronRight, Clapperboard, Flame, House, Search, Star, Tv, type LucideIcon,
+} from "lucide-react"
+import SearchModal from "@/components/search/SearchModal"
 import { menuLinks, appName } from "@/constants/navigation"
 import { fetchLinks } from "@/utils/fetchLinks"
 import Hamburger from "@/components/ui/Hamburger"
 import "@/styles/fonts.css"
 
+/** Icon per main menu path. */
+const ICONS: Record<string, LucideIcon> = {
+  "/": House,
+  "/movies/trending": Flame,
+  "/movies/top-rated": Star,
+  "/movies/popular": Clapperboard,
+  "/tv-shows/top-rated": Tv,
+  "/favorite": Bookmark,
+}
+
+/** Same glass surface as the desktop navbar and the hero panels. */
+const glass = "bg-black/55 backdrop-blur-2xl backdrop-saturate-150"
+
+const row = "flex h-12 w-full items-center gap-3 rounded-xl px-3 text-base font-medium transition-colors cursor-pointer"
+const rowState = (active: boolean) =>
+  active ? "bg-amber-400/12 text-amber-400" : "text-white/85 hover:bg-white/5 active:bg-white/10"
+
 /**
- * Mobile navbar with a hamburger menu (with genre dropdowns) and search.
- * Locks page scroll while the menu is open, closes on Escape and on route change.
+ * Mobile navbar: glass header bar (logo, search, menu button) and a glass drawer that slides in
+ * from the left. The drawer holds two panels side by side (main menu, genre submenu) and slides
+ * between them. Only the header bar is on screen when the menu is closed, so the page stays tappable.
  */
 function NavbarMobile() {
-  const router = useRouter()
   const pathname = usePathname()
 
-  const [getRef, setGetRef] = useState("")
   const [isOpen, setIsOpen] = useState(false)
-  const [dropDownSM, setDropDownSm] = useState(false)
+  const [subOpen, setSubOpen] = useState(false) // ← submenu panel slid in
+  const [subRef, setSubRef] = useState("") // ← which submenu to render (kept while sliding back, so it doesn't vanish mid-animation)
   const [isSearchModalOpen, setSearchModalOpen] = useState(false)
 
-  const date = new Date().getFullYear()
+  // Close everything when the route changes. Adjusting state during render (instead of in an effect)
+  // is React's recommended pattern: no extra render with stale UI.
+  const [lastPath, setLastPath] = useState(pathname)
+  if (pathname !== lastPath) {
+    setLastPath(pathname)
+    setIsOpen(false)
+    setSubOpen(false)
+    setSearchModalOpen(false)
+  }
+
+  const year = new Date().getFullYear()
+  const subLinks = fetchLinks(subRef)
+  const subTitle = menuLinks.find((l) => l.ref === subRef)?.name ?? ""
 
   const closeMenu = () => {
     setIsOpen(false)
-    setDropDownSm(false)
+    setSubOpen(false)
   }
 
   const toggleMenu = () => {
     setSearchModalOpen(false)
-
-    setIsOpen((prev) => {
-      if (prev) setDropDownSm(false)
-      return !prev
-    })
+    if (isOpen) closeMenu()
+    else setIsOpen(true)
   }
 
   const toggleSearch = () => {
@@ -44,219 +72,179 @@ function NavbarMobile() {
     setSearchModalOpen((prev) => !prev)
   }
 
-  const goTo = (path: string) => {
-    closeMenu()
-    router.push(path)
+  const openSubmenu = (ref: string) => {
+    setSubRef(ref)
+    setSubOpen(true)
   }
 
+  // Lock page scroll while the drawer is open (no jump to the top)
   useEffect(() => {
-    if (isOpen) {
-      window.scrollTo(0, 0)
-      document.body.style.overflow = "hidden"
-    } else {
-      document.body.style.removeProperty("overflow")
-    }
-
+    if (!isOpen) return
+    document.body.style.overflow = "hidden"
     return () => {
       document.body.style.removeProperty("overflow")
     }
   }, [isOpen])
 
+  // Escape closes the drawer and the search
   useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeMenu()
-        setSearchModalOpen(false)
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      setIsOpen(false)
+      setSubOpen(false)
+      setSearchModalOpen(false)
     }
-
-    document.addEventListener("keydown", handleEscape)
-
-    return () => {
-      document.removeEventListener("keydown", handleEscape)
-    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
   }, [])
 
-  useEffect(() => {
-    closeMenu()
-    setSearchModalOpen(false)
-  }, [pathname])
-
   return (
-    <nav
-      className="z-[100] navSm-content block md:hidden fixed h-screen top-0 bottom-0 left-0 right-0"
-      aria-label="Mobile navigation"
-    >
-      <div className="flex flex-col h-full gap-0 m-0 p-0">
-        <div className="header-navSM backdrop-blur-[40px] w-full relative">
-          {isSearchModalOpen && <SearchModal isOpen={isSearchModalOpen} onClose={() => setSearchModalOpen(false)} />}
-          <div
-            className={`header-wrapper-navSM bg-black/40 backdrop-saturate-150 border-b border-white/10 h-(--nav-h) px-5 flex items-center justify-between w-full m-0 relative ${
-              !isSearchModalOpen ? "overflow-hidden" : ""
-            }`}
-          >
-            <div className="navbar-brand w-fit">
-              <Link href="/" className="cursor-pointer" aria-label={`${appName} home`}>
-                <span className="brand">{appName}</span>
-              </Link>
-            </div>
+    <nav aria-label="Mobile navigation" className="md:hidden">
 
-            <div className="flex gap-1 my-auto">
-              <button
-                type="button"
-                aria-label="Open search"
-                className="h-fit my-auto p-3 cursor-pointer transition-colors duration-300 rounded-full hover:bg-white/10 active:bg-white/90"
-                onClick={toggleSearch}
-              >
-                <Search className="text-white/80" size={18} />
-              </button>
+      {/* ── Header bar: the only part on screen when the menu is closed ── */}
+      <div className="fixed inset-x-0 top-0 z-100 h-(--nav-h)">
+        <div className={`relative flex h-full items-center justify-between px-4 border-b border-white/10 ${glass}`}>
+          <Link href="/" aria-label={`${appName} home`} onClick={closeMenu}>
+            <span className="brand">{appName}</span>
+          </Link>
 
-              <div className="hamburger p-2 my-auto w-fit h-fit">
-                <Hamburger
-                  ariaExpanded={isOpen}
-                  ariaControls="navSM"
-                  isChecked={isOpen}
-                  onClick={toggleMenu}
-                />
-              </div>
-            </div>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label="Open search"
+              onClick={toggleSearch}
+              className="grid size-11 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/10 cursor-pointer"
+            >
+              <Search className="size-5" aria-hidden />
+            </button>
+            <Hamburger isOpen={isOpen} controls="mobile-menu" onClick={toggleMenu} />
           </div>
         </div>
 
-        <div className={`slide-container h-full relative ${isSearchModalOpen ? "-z-20" : ""}`}>
-          <div className="slide-animate-container absolute top-0 right-0 left-0 bottom-0">
-            <div
-              aria-hidden={!isOpen}
-              className={`slide-wrapper backdrop-blur-[40px] h-full w-2/3 transform transition-transform duration-300 ease-in-out ${
-                dropDownSM ? "hidden" : "block"
-              } ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
-            >
-              <div className="bg-black/70 h-full relative z-50">
-                <ul
-                  id="navSM"
-                  className="nav-links absolute inset-0 flex flex-col gap-[1rem] mx-2 mt-6"
-                >
-                  {menuLinks.map((link) => {
-                    const hasSubmenu = link.ref !== ""
+        {isSearchModalOpen && <SearchModal isOpen={isSearchModalOpen} onClose={() => setSearchModalOpen(false)} />}
+      </div>
 
-                    if (!hasSubmenu) {
-                      return (
-                        <li
-                          onClick={() => goTo(link.path)}
-                          className={`w-full! py-3 px-4! relative! ${
-                            pathname === link.path
-                              ? "bg-amber-400/20 rounded-xl flex justify-between items-center"
-                              : ""
-                          }`}
-                          key={link.path}
-                        >
-                          <Link
-                            href={link.path}
-                            aria-label={link.name}
-                            aria-current={pathname === link.path ? "page" : undefined}
-                            tabIndex={isOpen ? 0 : -1}
-                            className={`linkSM nav-text text-xl! ${
-                              pathname === link.path ? "text-amber-400!" : ""
-                            }`}
-                          >
-                            {link.name}
-                          </Link>
+      {/* ── Backdrop: dims the page, tap to close ── */}
+      <div
+        aria-hidden
+        onClick={closeMenu}
+        className={`fixed inset-x-0 bottom-0 top-(--nav-h) z-98 bg-black/50 transition-opacity duration-300 ${
+          isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
 
-                          {pathname === link.path && (
-                            <ChevronRight className="text-amber-400" size={20} />
-                          )}
-                        </li>
-                      )
-                    }
+      {/* ── Drawer ── inert when closed: nothing inside can be tapped or tabbed to */}
+      <div
+        id="mobile-menu"
+        inert={!isOpen}
+        className={`fixed bottom-0 left-0 top-(--nav-h) z-99 w-[min(20rem,85vw)] overflow-hidden border-r border-white/10 transition-transform duration-300 ease-out ${glass} ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {/* Two panels side by side; -translate-x-1/2 slides to the submenu */}
+        <div className={`flex h-full w-[200%] transition-transform duration-300 ease-out ${subOpen ? "-translate-x-1/2" : ""}`}>
 
-                    return (
-                      <li key={link.path}>
-                        <button
-                          tabIndex={isOpen ? 0 : -1}
-                          aria-label={link.name}
-                          aria-current={pathname === link.path ? "page" : undefined}
-                          aria-haspopup="menu"
-                          onClick={() => {
-                            setDropDownSm(true)
-                            setGetRef(link.ref)
-                          }}
-                          aria-expanded={dropDownSM}
-                          aria-controls="ul-sm-child-btn-component"
-                          type="button"
-                          className="w-full nav-text p-2 px-4 text-xl! flex justify-between"
-                        >
-                          <span>{link.name}</span>
-                          <ChevronRight className="my-auto" size={20} />
-                        </button>
-                      </li>
-                    )
-                  })}
+          {/* Panel 1: main menu */}
+          <div inert={subOpen} className="flex h-full w-1/2 flex-col p-3">
+            {/* key: the list re-mounts on every open, so the stagger plays again */}
+            <ul key={String(isOpen)} className="flex flex-col gap-1">
+              {menuLinks.map((link, i) => {
+                const Icon = ICONS[link.path] ?? Clapperboard
+                const hasSubmenu = link.ref !== ""
+                const active = hasSubmenu
+                  ? fetchLinks(link.ref).some((s) => s.path === pathname) // ← "Movies" is active on any movie genre page
+                  : pathname === link.path
 
-                  <li>
-                    <div className="mt-4">
-                      <p className="text-sm text-gray-400">
-                        &#169; {date} {appName}. All rights reserved.
-                      </p>
-                    </div>
+                const content = (
+                  <>
+                    <Icon className={`size-5 shrink-0 ${active ? "text-amber-400" : "text-white/50"}`} aria-hidden />
+                    <span className="flex-1 text-left">{link.name}</span>
+                    {hasSubmenu && <ChevronRight className="size-4 text-white/40" aria-hidden />}
+                  </>
+                )
+
+                return (
+                  <li
+                    key={link.path}
+                    className="animate-fade-up motion-reduce:animate-none"
+                    style={{ animationDelay: `${i * 35}ms` }}
+                  >
+                    {hasSubmenu ? (
+                      <button type="button" onClick={() => openSubmenu(link.ref)} className={`${row} ${rowState(active)}`}>
+                        {content}
+                      </button>
+                    ) : (
+                      <Link
+                        href={link.path}
+                        onClick={closeMenu} // ← also closes when tapping the page you're already on
+                        aria-current={active ? "page" : undefined}
+                        className={`${row} ${rowState(active)}`}
+                      >
+                        {content}
+                      </Link>
+                    )}
                   </li>
-                </ul>
-              </div>
+                )
+              })}
+            </ul>
+
+            <p className="mt-auto border-t border-white/10 px-3 pt-4 pb-1 text-xs text-white/40">
+              &copy; {year} {appName}. All rights reserved.
+            </p>
+          </div>
+
+          {/* Panel 2: genre submenu */}
+          <div inert={!subOpen} className="flex h-full w-1/2 flex-col">
+            <div className="flex items-center gap-3 border-b border-white/10 p-3">
+              <button
+                type="button"
+                onClick={() => setSubOpen(false)}
+                aria-label="Back to main menu"
+                className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-white transition-colors hover:bg-white/10 cursor-pointer"
+              >
+                <ChevronLeft className="size-5" aria-hidden />
+              </button>
+              <p className="text-lg font-semibold text-white">{subTitle}</p>
             </div>
 
-            <div
-              aria-hidden={!dropDownSM}
-              className={`slide-wrapper-nav-child flex flex-col absolute inset-0 backdrop-blur-[40px] z-50 bg-black/70 h-full w-2/3 transform transition-transform duration-300 ease-in-out ${
-                dropDownSM ? "translate-x-0" : "-translate-x-full"
-              }`}
-            >
-              <div className="btn-back block px-2 w-full">
-                <div className="m-2 my-4">
-                  <button
-                    type="button"
-                    aria-label="Back to main menu"
-                    onClick={() => setDropDownSm(false)}
-                    className="btn-back-text bg-amber-400/40! w-full p-2 text-start rounded-xl"
-                  >
-                    <ChevronLeft className="text-amber-400/80" size={20} />
-                    <span className="nav-text">Main Menu</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className="subnav-container h-full relative">
-                <ul
-                  id="ul-sm-child-btn-component"
-                  className="nav-links overflow-y-scroll absolute! inset-0 flex flex-col gap-[1rem] mx-2!"
+            <div className="flex-1 overflow-y-auto p-3 [scrollbar-width:thin]">
+              {/* "All Movies" / "All TV-Shows": the main entry, full width */}
+              {subLinks[0] && (
+                <Link
+                  href={subLinks[0].path}
+                  onClick={closeMenu}
+                  aria-current={pathname === subLinks[0].path ? "page" : undefined}
+                  className={`${row} justify-between ${rowState(pathname === subLinks[0].path)}`}
                 >
-                  {fetchLinks(getRef).map((subLink) => (
-                    <li
-                      onClick={() => goTo(subLink.path)}
-                      className={`w-full! py-3 px-4! relative! ${
-                        pathname === subLink.path
-                          ? "bg-amber-400/20 rounded-xl flex justify-between items-center"
-                          : ""
-                      }`}
-                      key={subLink.path}
-                    >
+                  {subLinks[0].name}
+                  <ChevronRight className="size-4 opacity-60" aria-hidden />
+                </Link>
+              )}
+
+              <p className="mt-4 mb-2 px-1 text-xs font-bold uppercase tracking-[2px] text-white/40">Genres</p>
+
+              {/* Genres as a 2-column grid of chips: 19 items fit without endless scrolling */}
+              <ul className="grid grid-cols-2 gap-2">
+                {subLinks.slice(1).map((s) => {
+                  const active = pathname === s.path
+                  return (
+                    <li key={s.path}>
                       <Link
-                        href={subLink.path}
-                        tabIndex={isOpen ? 0 : -1}
-                        aria-label={subLink.name}
-                        aria-current={pathname === subLink.path ? "page" : undefined}
-                        className={`linkSM nav-text text-xl! block w-full ${
-                          pathname === subLink.path ? "text-amber-400!" : ""
+                        href={s.path}
+                        onClick={closeMenu}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex h-10 items-center rounded-lg border px-3 text-sm font-medium transition-colors ${
+                          active
+                            ? "border-amber-400/40 bg-amber-400/12 text-amber-400"
+                            : "border-white/10 bg-white/5 text-white/80 hover:bg-white/10"
                         }`}
                       >
-                        {subLink.name}
+                        <span className="truncate">{s.name}</span>
                       </Link>
-
-                      {pathname === subLink.path && (
-                        <ChevronRight className="text-amber-400" size={20} />
-                      )}
                     </li>
-                  ))}
-                </ul>
-              </div>
+                  )
+                })}
+              </ul>
             </div>
           </div>
         </div>
