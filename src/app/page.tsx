@@ -1,6 +1,8 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
-import Hero from "@/components/hero/heroHomepage/Hero"
+// import Hero from "@/components/hero/heroHomepage/Hero"
+// import TestHeroBanner from "@/components/hero/TestHeroBanner"
+import GlassHero from "@/components/hero/glassHero/GlassHero"
 import Collections from "@/components/homepage/collections"
 import TrendingCarousel from "@/components/homepage/TrendingCarousel"
 import CarouselSkeleton from "@/components/homepage/CarouselSkeleton"
@@ -19,7 +21,9 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   return (
     <div className="HOMEPAGE">
-      <Hero/>
+      {/* <Hero/> */}
+      {/* <TestHeroBanner /> */}
+      <GlassHero />
       <div className="w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto flex flex-col gap-8">
         <Collections />
         <Suspense fallback={<CarouselSkeleton header="Trending" hasButtonGroup />}>

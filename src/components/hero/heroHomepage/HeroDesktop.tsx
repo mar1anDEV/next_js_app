@@ -142,7 +142,7 @@ export default function HeroDesktop({
                       <button
                         type="button"
                         onClick={() => router.push(`/watch/${contentType}/${contentID}`)}
-                        className="flex h-12 w-full md:w-fit items-center justify-center gap-2 rounded-xl bg-[#FFA500] px-7 font-bold text-black transition hover:bg-yellow-300 cursor-pointer"
+                        className="flex whitespace-nowrap h-12 w-full md:w-fit items-center justify-center gap-2 rounded-xl bg-[#FFA500] px-7 font-bold text-black transition hover:bg-yellow-300 cursor-pointer"
                       >
                         <Play size={18} className="fill-black" />
                         Play Now
@@ -150,7 +150,7 @@ export default function HeroDesktop({
 
                       <button
                         type="button"
-                        className="flex h-12 w-full md:w-fit items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-7 font-semibold text-white transition hover:bg-white hover:text-black cursor-pointer"
+                        className="flex whitespace-nowrap h-12 w-full md:w-fit items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-7 font-semibold text-white transition hover:bg-white hover:text-black cursor-pointer"
                       >
                         <Play size={18} />
                         Watch Trailer
@@ -158,7 +158,7 @@ export default function HeroDesktop({
 
                       <button
                         type="button"
-                        className="flex h-12 w-full md:w-fit items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 font-semibold text-white transition hover:bg-white/10 cursor-pointer"
+                        className="flex whitespace-nowrap h-12 w-full md:w-fit items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 font-semibold text-white transition hover:bg-white/10 cursor-pointer"
                       >
                         <Plus size={18}/>
                         Add to Watchlist

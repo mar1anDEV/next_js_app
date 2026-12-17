@@ -23,7 +23,8 @@ function DesktopNavbar() {
   return (
     <header className={`header-navbar-holder hidden md:block fixed top-0 left-0 right-0 h-(--nav-h) z-50 w-full ${!isSearchModalOpen ? 'overflow-hidden' : ''}`}>
       <div className="wrapper relative h-full">
-        <div className="nav-container relative backdrop-blur-[40px] bg-black/50 h-full w-full flex items-center">
+        {/* Glass bar: light dark tint + blur + saturation boost (colours behind glow through) + thin light bottom edge */}
+        <div className="nav-container relative backdrop-blur-xl backdrop-saturate-150 bg-black/25 border-b border-white/10 h-full w-full flex items-center">
           <nav aria-label="Primary" className="w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] hidden sm:flex justify-between mx-auto">
             <div className="navbar-brand w-fit">
               <Link href="/" className="cursor-pointer" aria-label={`${appName} home`}>

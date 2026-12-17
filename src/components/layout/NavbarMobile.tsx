@@ -91,7 +91,7 @@ function NavbarMobile() {
         <div className="header-navSM backdrop-blur-[40px] w-full relative">
           {isSearchModalOpen && <SearchModal isOpen={isSearchModalOpen} onClose={() => setSearchModalOpen(false)} />}
           <div
-            className={`header-wrapper-navSM bg-black/80 h-(--nav-h) px-5 flex items-center justify-between w-full m-0 relative ${
+            className={`header-wrapper-navSM bg-black/40 backdrop-saturate-150 border-b border-white/10 h-(--nav-h) px-5 flex items-center justify-between w-full m-0 relative ${
               !isSearchModalOpen ? "overflow-hidden" : ""
             }`}
           >

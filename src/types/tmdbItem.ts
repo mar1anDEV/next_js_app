@@ -95,9 +95,16 @@ interface PosterIMAGE{
     aspect_ratio : number,
     height: number
 }
+/** Transparent title artwork (PNG). `iso_639_1` is the language of the text in the logo, null = no text. */
+interface LogoImage{
+    file_path: string,
+    aspect_ratio: number,
+    iso_639_1: string | null
+}
 interface BackDrops{
     backdrops: BackDrop[],
-    posters: PosterIMAGE[]
+    posters: PosterIMAGE[],
+    logos?: LogoImage[]
 
 }
 export interface TMDBItemResponse {
@@ -120,6 +127,8 @@ export interface TMDBItemResponse {
     first_air_date?: string,
     runtime?: number,
     episode_run_time?: number[],
+    /** TV only. */
+    number_of_seasons?: number,
     last_episode_to_air?: EPRuntime,
     vote_count: number,
     vote_average: number,
