@@ -121,7 +121,7 @@ function NavbarMobile() {
           </div>
         </div>
 
-        {isSearchModalOpen && <SearchModal isOpen={isSearchModalOpen} onClose={() => setSearchModalOpen(false)} />}
+        {isSearchModalOpen && <SearchModal onClose={() => setSearchModalOpen(false)} />}
       </div>
 
       {/* ── Backdrop: dims the page, tap to close ── */}

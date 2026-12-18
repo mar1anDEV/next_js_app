@@ -14,20 +14,21 @@ async function fetchSearch(query: string) {
  * Searches movies and shows as the user types.
  * Debounces the query by 300 ms and caches results with React Query for 2 minutes.
  * Does nothing while the query is empty.
- * @returns `{ data, isLoading, isError }`
+ * @returns `data` and the `searchedQuery` it belongs to, `isError`, and `isSearching`, which is
+ * also true during the debounce wait, so "No results" never shows before a search has run
  */
 function useSearch(query: string) {
-  const debouncedQuery = useDebounce(query, 300)
+  const trimmedQuery = query.trim()
+  const searchedQuery = useDebounce(trimmedQuery, 300)
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['search', debouncedQuery],
-    queryFn: () => fetchSearch(debouncedQuery),
-    enabled: debouncedQuery.length > 0,
+    queryKey: ['search', searchedQuery],
+    queryFn: () => fetchSearch(searchedQuery),
+    enabled: searchedQuery.length > 0,
     staleTime: 1000 * 60 * 2
   })
 
-  return { data, isLoading, isError }
+  return { data, isSearching: isLoading || trimmedQuery !== searchedQuery, isError, searchedQuery }
 }
 
 export default useSearch
-

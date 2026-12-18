@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   return (
     <div className="HOMEPAGE">
-      {/* <Hero/> */}
+      {/* <Hero /> */}
       {/* <TestHeroBanner /> */}
       <GlassHero />
       <div className="w-[calc(100%-2rem)] xl:w-[calc(100%-12rem)] mx-auto flex flex-col gap-8">
